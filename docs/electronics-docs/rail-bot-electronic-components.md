@@ -37,7 +37,7 @@ Below are the electronic components used for building the Rail Bot along with th
 - Rechargeable: Yes
 
 <div align=center>
-<img src="../docs/assets/rail-bot-electronic-components-assets/UNI-ACE-2.0-Upgrade-18650-rechargeable-li-ion-battery-cell.png" alt="Through-Hole 5mm red LED" width="200">
+<img src="../docs/assets/rail-bot-electronic-components-assets/UNI-ACE-2.0-Upgrade-18650-rechargeable-li-ion-battery-cell.png" alt="UNI ACE 2.0 Upgrade 18650 3.7V 5800mAh Rechargeable Li-ion Battery Cell" width="200">
 </div>
 
 ### 2.  XL63020 Buck-Boost Converter Breakout Module 
