@@ -4183,7 +4183,7 @@
 				)
 			)
 		)
-		(property "Value" "18650 3.7V 2200mAh Li-ion Battery"
+		(property "Value" "18650 3.7V 5800mAh Li-ion Battery"
 			(at 97.536 20.828 90)
 			(show_name no)
 			(do_not_autoplace no)
