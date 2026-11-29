@@ -37,7 +37,7 @@ Below are the electronic components used for building the Rail Bot along with th
 - Rechargeable: Yes
 
 <div align=center>
-<img src="../docs/assets/rail-bot-electronic-components-assets/UNI-ACE-2.0-Upgrade-18650-rechargeable-li-ion-battery-cell.png" alt="UNI ACE 2.0 Upgrade 18650 3.7V 5800mAh Rechargeable Li-ion Battery Cell" width="200">
+<img src="../assets/rail-bot-electronic-components-assets/UNI-ACE-2.0-Upgrade-18650-rechargeable-li-ion-battery-cell.png" alt="UNI ACE 2.0 Upgrade 18650 3.7V 5800mAh Rechargeable Li-ion Battery Cell" width="200">
 </div>
 
 ### 2.  XL63020 Buck-Boost Converter Breakout Module 
@@ -51,7 +51,7 @@ Below are the electronic components used for building the Rail Bot along with th
 - Pads: EN, 3V3 (Bridged), PS (Unbridged)
 
 <div align=center>
-<img src="../docs/assets/rail-bot-electronic-components-assets/XL63020-TI-TPS63020-buck-boost-converter-breakout-module.png" alt="XL63020 TI TPS63020 Buck-Boost Converter Breakout Module" width="200">
+<img src="../assets/rail-bot-electronic-components-assets/XL63020-TI-TPS63020-buck-boost-converter-breakout-module.png" alt="XL63020 TI TPS63020 Buck-Boost Converter Breakout Module" width="200">
 </div>
 
 ### 3.  B6284o Adjustable Buck-Boost Converter Breakout Module 
@@ -63,7 +63,7 @@ Below are the electronic components used for building the Rail Bot along with th
 - Pins: IN+, IN-, EN, OUT+, OUT-
 
 <div align=center>
-<img src="../docs/assets/rail-bot-electronic-components-assets/B6284o-adjustable-buck-boost-converter-breakout-module.png" alt="B6284o SHOUDING SB6284 Buck-Boost Converter Breakout Module" width="200">
+<img src="../assets/rail-bot-electronic-components-assets/B6284o-adjustable-buck-boost-converter-breakout-module.png" alt="B6284o SHOUDING SB6284 Buck-Boost Converter Breakout Module" width="200">
 </div>
 
 <br/>
@@ -73,7 +73,7 @@ Below are the electronic components used for building the Rail Bot along with th
 - Matching specifications with online resources.
 
 <div align=center>
-<img src="../docs/assets/rail-bot-electronic-components-assets/ESP32-C3-Super-Mini-MCU.png" alt="ESP32-C3 Super Mini" width="200">
+<img src="../assets/rail-bot-electronic-components-assets/ESP32-C3-Super-Mini-MCU.png" alt="ESP32-C3 Super Mini" width="200">
 </div>
 
 ### 5.  GY-VL53L0XV2 Breakout Module <sub> &emsp; <i>Amount: 2 </i></sub>
@@ -91,7 +91,7 @@ Below are the electronic components used for building the Rail Bot along with th
 - Pins: VIN, GND, SCL, SDA, GPIO1, XSHUT
 
 <div align=center>
-<img src="../docs/assets/rail-bot-electronic-components-assets/GY-VL53L0XV2-tof-breakout-modulexcf.png" alt="GY-VL53L0XV2 ToF Laser-Range Sensor Breakout Module" width="200">
+<img src="../assets/rail-bot-electronic-components-assets/GY-VL53L0XV2-tof-breakout-modulexcf.png" alt="GY-VL53L0XV2 ToF Laser-Range Sensor Breakout Module" width="200">
 </div>
 
 <br/>
@@ -110,7 +110,7 @@ Below are the electronic components used for building the Rail Bot along with th
 - Pins: IN1, IN2, IN3, IN4, OUT1, OUT2, OUT3, OUT4, EEP (nSLEEP), ULT (nFAULT)
 
 <div align=center>
-<img src="../docs/assets/rail-bot-electronic-components-assets/drv8833-2-channel-dc-motor-driver-breakout-module.png" alt="-DRV8833 2 Channel H-Bridge DC Motor Driver" width="200">
+<img src="../assets/rail-bot-electronic-components-assets/drv8833-2-channel-dc-motor-driver-breakout-module.png" alt="-DRV8833 2 Channel H-Bridge DC Motor Driver" width="200">
 </div>
 
 ### 7. GA12-N20 DC Motor
@@ -126,7 +126,7 @@ Below are the electronic components used for building the Rail Bot along with th
 - Pins: Positive, Negative
 
 <div align=center>
-<img src="../docs/assets/rail-bot-electronic-components-assets/GA12-N20-dc-motor.png" alt="GA12-N20 3V 1:200 150 RPM DC Motor" width="200">
+<img src="../assets/rail-bot-electronic-components-assets/GA12-N20-dc-motor.png" alt="GA12-N20 3V 1:200 150 RPM DC Motor" width="200">
 </div>
 
 <br/>
@@ -140,7 +140,7 @@ Below are the electronic components used for building the Rail Bot along with th
 - Size Dimensions: 8.6X2.54X5 mm
 
 <div align=center>
-<img src="../docs/assets/rail-bot-electronic-components-assets/through-hole-5mm-red-LED.png" alt="Through-Hole 5mm red LED" width="150">
+<img src="../assets/rail-bot-electronic-components-assets/through-hole-5mm-red-LED.png" alt="Through-Hole 5mm red LED" width="150">
 </div>
 
 <br/>
