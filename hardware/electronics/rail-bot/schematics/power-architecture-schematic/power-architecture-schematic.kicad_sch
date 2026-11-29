@@ -775,10 +775,6 @@
 		(at 95.25 50.8)
 		(uuid "c2998aff-47b6-4cc2-9c02-385a993eabc1")
 	)
-	(no_connect
-		(at 80.01 41.91)
-		(uuid "da844003-eb6d-4f36-b52a-245821474792")
-	)
 	(wire
 		(pts
 			(xy 106.68 34.29) (xy 106.68 30.48)
@@ -888,6 +884,16 @@
 			(type default)
 		)
 		(uuid "80704455-59a1-41a4-a773-aa0f169f7cee")
+	)
+	(wire
+		(pts
+			(xy 80.01 35.56) (xy 80.01 41.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "822b33d6-a6d6-487e-9a7f-8d767a47c259")
 	)
 	(wire
 		(pts
@@ -1163,6 +1169,30 @@
 			)
 		)
 	)
+	(global_label "MCU GPIO6"
+		(shape input)
+		(at 80.01 35.56 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c8555e08-1c14-429a-a08b-43b933e59195")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 80.01 21.8705 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:Battery_Cell")
 		(at 74.93 25.4 0)
@@ -1380,7 +1410,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "B6284 Adjustable Output Buck-Boost Converter Module"
+		(property "Value" "B6284o Adjustable Output Buck-Boost Converter Module"
 			(at 71.628 53.34 90)
 			(show_name no)
 			(do_not_autoplace no)
