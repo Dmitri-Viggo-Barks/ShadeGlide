@@ -2101,7 +2101,7 @@
 	)
 	(text "HIGH in-board"
 		(exclude_from_sim no)
-		(at 107.188 44.196 0)
+		(at 107.95 45.974 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2166,19 +2166,13 @@
 		(uuid "c1dfb59f-33c8-4076-b101-5d3086726651")
 	)
 	(junction
-		(at 73.66 31.75)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "01cbde52-8fce-43ef-b1a7-758da8f391d6")
-	)
-	(junction
 		(at 125.73 58.42)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3d281014-a3f0-40b4-94ad-81b0711a5172")
 	)
 	(junction
-		(at 101.6 31.75)
+		(at 101.6 33.02)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4cd8802c-7fc2-4794-8020-878f3e4c1860")
@@ -2246,15 +2240,11 @@
 		(uuid "52da12ba-9ba3-42f4-ba92-c54f62c8d52d")
 	)
 	(no_connect
-		(at 91.44 78.74)
-		(uuid "5a50be1d-d3cd-4c84-a3eb-f2a48988564f")
-	)
-	(no_connect
-		(at 156.21 93.98)
+		(at 154.94 93.98)
 		(uuid "722e8e8b-349a-4ff3-817c-cf3afae3b617")
 	)
 	(no_connect
-		(at 156.21 68.58)
+		(at 154.94 68.58)
 		(uuid "84fc1ffb-4d54-4ff8-9db1-e64ac4a90af9")
 	)
 	(no_connect
@@ -2268,10 +2258,6 @@
 	(no_connect
 		(at 55.88 97.79)
 		(uuid "a416b5d8-5301-4355-ab88-1ec8b66247b9")
-	)
-	(no_connect
-		(at 114.3 40.64)
-		(uuid "b91ebbd2-300f-4b52-9956-26816680f8c5")
 	)
 	(no_connect
 		(at 91.44 83.82)
@@ -2295,7 +2281,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 91.44) (xy 137.16 91.44)
+			(xy 154.94 91.44) (xy 137.16 91.44)
 		)
 		(stroke
 			(width 0)
@@ -2315,7 +2301,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 76.2) (xy 125.73 76.2)
+			(xy 154.94 76.2) (xy 125.73 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2375,7 +2361,7 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 66.04) (xy 156.21 66.04)
+			(xy 137.16 66.04) (xy 154.94 66.04)
 		)
 		(stroke
 			(width 0)
@@ -2385,7 +2371,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 60.96) (xy 149.86 60.96)
+			(xy 154.94 60.96) (xy 149.86 60.96)
 		)
 		(stroke
 			(width 0)
@@ -2445,6 +2431,16 @@
 	)
 	(wire
 		(pts
+			(xy 71.12 30.48) (xy 86.36 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "32a6c254-8b14-43f2-8525-4f8fa4f6a569")
+	)
+	(wire
+		(pts
 			(xy 125.73 58.42) (xy 125.73 76.2)
 		)
 		(stroke
@@ -2455,23 +2451,13 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 86.36) (xy 149.86 86.36)
+			(xy 154.94 86.36) (xy 149.86 86.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "37c17943-0ae7-442b-b944-4ddce557f54e")
-	)
-	(wire
-		(pts
-			(xy 120.65 31.75) (xy 120.65 33.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "380d6e43-a380-46d3-a226-fa30a3c0a0d0")
 	)
 	(wire
 		(pts
@@ -2512,6 +2498,16 @@
 			(type default)
 		)
 		(uuid "3bba0a30-6d5b-450d-97f6-56e7e4546658")
+	)
+	(wire
+		(pts
+			(xy 86.36 30.48) (xy 86.36 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "435f39c3-cd7b-41bd-bc81-57b784360894")
 	)
 	(wire
 		(pts
@@ -2565,7 +2561,7 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 31.75) (xy 120.65 31.75)
+			(xy 101.6 33.02) (xy 120.65 33.02)
 		)
 		(stroke
 			(width 0)
@@ -2585,7 +2581,7 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 24.13) (xy 101.6 31.75)
+			(xy 101.6 24.13) (xy 101.6 33.02)
 		)
 		(stroke
 			(width 0)
@@ -2605,7 +2601,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 83.82) (xy 156.21 76.2)
+			(xy 154.94 83.82) (xy 154.94 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2615,7 +2611,17 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 33.02) (xy 71.12 31.75)
+			(xy 86.36 78.74) (xy 91.44 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "61317c56-3535-45ff-b6cb-23bdb777b794")
+	)
+	(wire
+		(pts
+			(xy 71.12 30.48) (xy 71.12 33.02)
 		)
 		(stroke
 			(width 0)
@@ -2625,13 +2631,13 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 31.75) (xy 73.66 31.75)
+			(xy 113.03 44.45) (xy 114.3 43.18)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6a52f695-fe48-4a9e-abcd-23fd5dcabc2c")
+		(uuid "6851b976-c1a2-4517-816d-d984563ef4b1")
 	)
 	(wire
 		(pts
@@ -2675,7 +2681,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 96.52) (xy 130.81 96.52)
+			(xy 154.94 96.52) (xy 130.81 96.52)
 		)
 		(stroke
 			(width 0)
@@ -2702,6 +2708,16 @@
 			(type default)
 		)
 		(uuid "8297f6e2-d219-4fc7-a88c-8d0b335db570")
+	)
+	(wire
+		(pts
+			(xy 113.03 40.64) (xy 114.3 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8754c167-a4e1-420f-91fa-2480c0d186b6")
 	)
 	(wire
 		(pts
@@ -2825,7 +2841,7 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 31.75) (xy 73.66 31.75)
+			(xy 101.6 33.02) (xy 73.66 33.02)
 		)
 		(stroke
 			(width 0)
@@ -2845,7 +2861,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 58.42) (xy 125.73 58.42)
+			(xy 154.94 58.42) (xy 125.73 58.42)
 		)
 		(stroke
 			(width 0)
@@ -2892,16 +2908,6 @@
 			(type default)
 		)
 		(uuid "c760f3d3-779d-45fe-8488-8968f31c182a")
-	)
-	(wire
-		(pts
-			(xy 73.66 31.75) (xy 73.66 33.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d4b0df5a-b885-413d-b221-ab355c4e240c")
 	)
 	(wire
 		(pts
@@ -2985,7 +2991,7 @@
 	)
 	(wire
 		(pts
-			(xy 130.81 71.12) (xy 156.21 71.12)
+			(xy 130.81 71.12) (xy 154.94 71.12)
 		)
 		(stroke
 			(width 0)
@@ -3005,7 +3011,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 63.5) (xy 143.51 63.5)
+			(xy 154.94 63.5) (xy 143.51 63.5)
 		)
 		(stroke
 			(width 0)
@@ -3025,7 +3031,7 @@
 	)
 	(wire
 		(pts
-			(xy 143.51 88.9) (xy 156.21 88.9)
+			(xy 143.51 88.9) (xy 154.94 88.9)
 		)
 		(stroke
 			(width 0)
@@ -3073,8 +3079,18 @@
 		)
 		(uuid "fd359d3a-157b-40fa-aa4b-7a96c81c21f2")
 	)
+	(label "Bridged Pads"
+		(at 113.03 40.64 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5b028953-41bf-45ea-85f0-a05106214751")
+	)
 	(label "shorted to VIN"
-		(at 114.3 43.18 180)
+		(at 113.03 44.45 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3192,7 +3208,7 @@
 					(unit 1)
 				)
 			)
-			(project "hanging-bot-overview-schematic"
+			(project "rail-bot-overview-schematic"
 				(path "/638c2635-940b-4c6d-a18f-d5c6d346b7a9"
 					(reference "MD")
 					(unit 1)
@@ -3278,7 +3294,7 @@
 					(unit 1)
 				)
 			)
-			(project "hanging-bot-overview-schematic"
+			(project "rail-bot-overview-schematic"
 				(path "/638c2635-940b-4c6d-a18f-d5c6d346b7a9"
 					(reference "DCM")
 					(unit 1)
@@ -3364,7 +3380,7 @@
 					(unit 1)
 				)
 			)
-			(project "hanging-bot-overview-schematic"
+			(project "rail-bot-overview-schematic"
 				(path "/638c2635-940b-4c6d-a18f-d5c6d346b7a9"
 					(reference "R")
 					(unit 1)
@@ -3454,7 +3470,7 @@
 			(uuid "822cfa8a-0ae8-444f-a282-d3b5b14e86e2")
 		)
 		(instances
-			(project "hanging-bot-overview-schematic"
+			(project "rail-bot-overview-schematic"
 				(path "/638c2635-940b-4c6d-a18f-d5c6d346b7a9"
 					(reference "BBC1")
 					(unit 1)
@@ -3537,7 +3553,7 @@
 					(unit 1)
 				)
 			)
-			(project "hanging-bot-overview-schematic"
+			(project "rail-bot-overview-schematic"
 				(path "/638c2635-940b-4c6d-a18f-d5c6d346b7a9"
 					(reference "#PWR05")
 					(unit 1)
@@ -3620,7 +3636,7 @@
 					(unit 1)
 				)
 			)
-			(project "hanging-bot-overview-schematic"
+			(project "rail-bot-overview-schematic"
 				(path "/638c2635-940b-4c6d-a18f-d5c6d346b7a9"
 					(reference "#PWR04")
 					(unit 1)
@@ -3747,7 +3763,7 @@
 					(unit 1)
 				)
 			)
-			(project "hanging-bot-overview-schematic"
+			(project "rail-bot-overview-schematic"
 				(path "/638c2635-940b-4c6d-a18f-d5c6d346b7a9"
 					(reference "MCU")
 					(unit 1)
@@ -3757,7 +3773,7 @@
 	)
 	(symbol
 		(lib_id "VL53L0X_SENSOR_BREAKOUT_MODULE:VL53L0X_Sensor_Breakout")
-		(at 163.83 90.17 0)
+		(at 162.56 90.17 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3768,7 +3784,7 @@
 		(fields_autoplaced yes)
 		(uuid "4e83a498-99bb-47e4-9f79-0bc31bb26cb9")
 		(property "Reference" "ToF2"
-			(at 170.18 88.8999 0)
+			(at 168.91 88.8999 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3779,7 +3795,7 @@
 			)
 		)
 		(property "Value" "VL53L0X ToF Laser-Range"
-			(at 170.18 91.4399 0)
+			(at 168.91 91.4399 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3790,7 +3806,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 163.83 90.17 0)
+			(at 162.56 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3801,7 +3817,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 163.83 90.17 0)
+			(at 162.56 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3812,7 +3828,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 163.83 90.17 0)
+			(at 162.56 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3847,7 +3863,7 @@
 					(unit 1)
 				)
 			)
-			(project "hanging-bot-overview-schematic"
+			(project "rail-bot-overview-schematic"
 				(path "/638c2635-940b-4c6d-a18f-d5c6d346b7a9"
 					(reference "ToF2")
 					(unit 1)
@@ -3941,7 +3957,7 @@
 			(uuid "3004852f-ca79-4333-8dbf-151eb9668812")
 		)
 		(instances
-			(project "hanging-bot-overview-schematic"
+			(project "rail-bot-overview-schematic"
 				(path "/638c2635-940b-4c6d-a18f-d5c6d346b7a9"
 					(reference "BBC2")
 					(unit 1)
@@ -3960,7 +3976,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "add9deac-37c0-4770-8500-29ba70caf61b")
-		(property "Reference" "D"
+		(property "Reference" "STATLED"
 			(at 96.52 106.172 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4038,9 +4054,9 @@
 					(unit 1)
 				)
 			)
-			(project "hanging-bot-overview-schematic"
+			(project "rail-bot-overview-schematic"
 				(path "/638c2635-940b-4c6d-a18f-d5c6d346b7a9"
-					(reference "D")
+					(reference "STATLED")
 					(unit 1)
 				)
 			)
@@ -4048,7 +4064,7 @@
 	)
 	(symbol
 		(lib_id "VL53L0X_SENSOR_BREAKOUT_MODULE:VL53L0X_Sensor_Breakout")
-		(at 163.83 64.77 0)
+		(at 162.56 64.77 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4059,7 +4075,7 @@
 		(fields_autoplaced yes)
 		(uuid "d6707c3e-c776-41e1-ac78-d5389a262a20")
 		(property "Reference" "ToF1"
-			(at 170.18 63.4999 0)
+			(at 168.91 63.4999 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4070,7 +4086,7 @@
 			)
 		)
 		(property "Value" "VL53L0X ToF Laser-Range"
-			(at 170.18 66.0399 0)
+			(at 168.91 66.0399 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4081,7 +4097,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 163.83 64.77 0)
+			(at 162.56 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4092,7 +4108,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 163.83 64.77 0)
+			(at 162.56 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4103,7 +4119,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 163.83 64.77 0)
+			(at 162.56 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4138,7 +4154,7 @@
 					(unit 1)
 				)
 			)
-			(project "hanging-bot-overview-schematic"
+			(project "rail-bot-overview-schematic"
 				(path "/638c2635-940b-4c6d-a18f-d5c6d346b7a9"
 					(reference "ToF1")
 					(unit 1)
@@ -4256,7 +4272,7 @@
 					(unit 1)
 				)
 			)
-			(project "hanging-bot-overview-schematic"
+			(project "rail-bot-overview-schematic"
 				(path "/638c2635-940b-4c6d-a18f-d5c6d346b7a9"
 					(reference "BT")
 					(unit 1)
@@ -4339,7 +4355,7 @@
 					(unit 1)
 				)
 			)
-			(project "hanging-bot-overview-schematic"
+			(project "rail-bot-overview-schematic"
 				(path "/638c2635-940b-4c6d-a18f-d5c6d346b7a9"
 					(reference "#PWR03")
 					(unit 1)

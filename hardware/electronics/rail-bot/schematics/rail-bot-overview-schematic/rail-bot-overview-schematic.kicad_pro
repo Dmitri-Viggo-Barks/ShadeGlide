@@ -257,7 +257,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "hanging-bot-overview-schematic.kicad_pro",
+    "filename": "rail-bot-overview-schematic.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -425,8 +425,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "hanging-bot-overview-schematic.kicad_sch",
-        "name": "hanging-bot-overview-schematic",
+        "filename": "rail-bot-overview-schematic.kicad_sch",
+        "name": "rail-bot-overview-schematic",
         "uuid": "638c2635-940b-4c6d-a18f-d5c6d346b7a9"
       }
     ],
@@ -436,7 +436,7 @@
   "sheets": [
     [
       "638c2635-940b-4c6d-a18f-d5c6d346b7a9",
-      "hanging-bot-overview-schematic"
+      "rail-bot-overview-schematic"
     ]
   ],
   "text_variables": {},
