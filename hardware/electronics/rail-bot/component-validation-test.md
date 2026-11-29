@@ -223,21 +223,21 @@ Flash and run a test program to the board.
 
 Proceed to the next tests only after the board passes the `Physical Inspection` test. Connect the board to the development machine without connecting GPIO1 and XSHUT yet. Power the board with its rated voltage input. Flash and run an I2C firmware test program to the board. 
 
-- [ ] Sensor Output Ability
-    - [ ] Data output from the sensor module is capabale
+- [X] Sensor Output Ability
+    - [X] Data output from the sensor module is capabale
 
 <br/>
 
-- [ ] Sensor Data Accuracy
-    - [ ] Data output is considerably accurate within its rated sensing ranges and intended environment
+- [X] Sensor Data Accuracy
+    - [X] Data output is considerably accurate within its rated sensing ranges and intended environment
 
 <br/>
 
 Flash and run an I2C firmware test program that outputs the device address of the sensor module to the board. 
 
-- [ ] Registry Firmware Configurability
-    - [ ] Device address is `0x29` when default configuration is used
-    - [ ] Device address is configurable to a different available address
+- [X] Registry Firmware Configurability
+    - [X] Device address is `0x29` when default configuration is used
+    - [X] Device address is configurable to a different available address
 
 <br/>
 
@@ -249,49 +249,49 @@ Flash and run an I2C firmware test program that outputs the device address of th
 
 
 ## Motor Driver: DRV8833 H-Bridge Motor Driver Breakout Module
-- [ ] Physical Inspection
-    - [ ] No dents or damage
-    - [ ] No solder bridges
-    - [ ] If pins are soldered, no bent pins
-    - [ ] All pins match documented pins
-    - [ ] No unusual connections to pins and components on the board
+- [X] Physical Inspection
+    - [X] No dents or damage
+    - [X] No solder bridges
+    - [X] If pins are soldered, no bent pins
+    - [X] All pins match documented pins
+    - [X] No unusual connections to pins and components on the board
 
 <br/>
 
 Proceed to the next tests only after the board passes the `Physical Inspection` test. Connect the board to a power supply. The power supply must output a voltage within the driver module's rated voltage input. Set `nSLEEP` (or `EEP` for certain boards) high.
 
-- [ ] Voltage Input Handling
-    - [ ] Measured voltage input within the module is about the same as the power supply's output voltage (Measure VCC to GND on the module)
+- [X] Voltage Input Handling
+    - [X] Measured voltage input within the module is about the same as the power supply's output voltage (Measure VCC to GND on the module)
 
 <br/>
 
-- [ ] `nSLEEP` Pin Ability
-    - [ ] Pulling `nSLEEP` high allows for `Voltage Input Handling` test to be replicated
-    - [ ] Pulling `nSLEEP` low does not allow for `Voltage Input Handling` test to be replicated (no readings)
+- [X] `nSLEEP` Pin Ability
+    - [X] Pulling `nSLEEP` high allows for `Voltage Input Handling` test to be replicated
+    - [X] Pulling `nSLEEP` low does not allow for `Voltage Input Handling` test to be replicated (no readings)
 
 <br/>
 
 Proceed to the next tests only after the board passes the `Voltage Input Handling` test. Before testing with a DC Motor, disconnect the power supply and set the power supply's output voltage to the DC Motor's rated voltage input. Connect a DC motor to the board alongside the power supply connected to the board. Don't stall or obstruct the DC Motor mechanically when testing.
 
-- [ ] Motor Control
-    - [ ] Channel A
-        - [ ] Setting both IN1 and IN2 low sets DC Motor to coast / fast-decay
-        - [ ] Setting IN1 low and IN2 high sets DC Motor to reverse
-        - [ ] Setting IN1 high and IN2 low sets DC Motor to forward
-        - [ ] setting both IN1 and IN2 high sets DC Motor to brake / slow-decay
-    - [ ] Channel B
-        - [ ] Setting both IN3 and IN4 low sets DC Motor to coast / fast-decay
-        - [ ] Setting IN3 low and IN4 high sets DC Motor to reverse
-        - [ ] Setting IN3 high and IN4 low sets DC Motor to forward
-        - [ ] setting both IN3 and IN4 high sets DC Motor to brake / slow-decay
+- [X] Motor Control
+    - [X] Channel A
+        - [X] Setting both IN1 and IN2 low sets DC Motor to coast / fast-decay
+        - [X] Setting IN1 low and IN2 high sets DC Motor to reverse
+        - [X] Setting IN1 high and IN2 low sets DC Motor to forward
+        - [X] setting both IN1 and IN2 high sets DC Motor to brake / slow-decay
+    - [X] Channel B
+        - [X] Setting both IN3 and IN4 low sets DC Motor to coast / fast-decay
+        - [X] Setting IN3 low and IN4 high sets DC Motor to reverse
+        - [X] Setting IN3 high and IN4 low sets DC Motor to forward
+        - [X] setting both IN3 and IN4 high sets DC Motor to brake / slow-decay
 
 <br/>
 
 Flash and run a test program on an MCU that iterates over the different motor control states, controlling the motor driver module. 
 
-- [ ] MCU-controlled DC Motor Control
-    - [ ] Channel A works expectedly
-    - [ ] Channel B works expectedly
+- [X] MCU-controlled DC Motor Control
+    - [X] Channel A works expectedly
+    - [X] Channel B works expectedly
 
 <br/>
 
@@ -339,10 +339,10 @@ Reverse the connections, the previously GND connected terminal now connects to p
 
 <br/>
 
-- [ ] Operating Current Behavior
-    - [ ] Operating current is relatively low with no load
-    - [ ] Operating current increases as load increases
-    - [ ] Operating current reaches stall-current specification when stalled
+- [X] Operating Current Behavior
+    - [X] Operating current is relatively low with no load
+    - [X] Operating current increases as load increases
+    - [X] Operating current reaches stall-current specification when stalled
 
 <br/>
 
