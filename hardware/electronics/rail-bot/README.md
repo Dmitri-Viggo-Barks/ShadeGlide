@@ -19,5 +19,44 @@ Details on how the components are established section-by-section below.
 | `R`		| 250mW 220Ω Fixed Axial-Leaded Metal Film Resistor		|
 | `GND`		| Ground, Separated into Power, Logic, Motor			|
 
+Refer to the references above to determine components to be connected.
 
-### Microcontroller Unit Pin Connections
+## Rail Bot Component Connections Overview Schematic
+the image below shows how all components connect to each other. See full image in [../../../docs/assets/electronics-assets/rail-bot-schematics-assets/rail-bot-overview-schematic-1.png](../../../docs/assets/electronics-assets/rail-bot-schematics-assets/rail-bot-overview-schematic-1.png).
+
+<div align=center>
+<img src="../../../docs/assets/electronics-assets/rail-bot-schematics-assets/rail-bot-overview-schematic-1.png" alt="Rail Bot Component Connections Overview Schematic Image">
+</div>
+<br/><br/>
+
+## Rail Bot Power Components Connections Schematic
+the image below shows how all power components connect to each other. See full image in [../../../docs/assets/electronics-assets/rail-bot-schematics-assets/power-architecture-schematic-1.png](../../../docs/assets/electronics-assets/rail-bot-schematics-assets/power-architecture-schematic-1.png).
+
+<div align=center>
+<img src="../../../docs/assets/electronics-assets/rail-bot-schematics-assets/power-architecture-schematic-1.png" alt="Rail Bot Power Components Connections Schematic Image">
+</div>
+<br/><br/>
+
+## Rail Bot Microcontroller Unit Connections Schematic
+the image below shows how all power components connect to each other. See full image in [../../../docs/assets/electronics-assets/rail-bot-schematics-assets/mcu-pin-connections-schematic-1.png](../../../docs/assets/electronics-assets/rail-bot-schematics-assets/mcu-pin-connections-schematic-1.png).
+
+<div align=center>
+<img src="../../../docs/assets/electronics-assets/rail-bot-schematics-assets/mcu-pin-connections-schematic-1.png" alt="Rail Bot Microcontroller Unit Connections Schematic Image">
+</div>
+<br/><br/>
+
+## Rail Bot Time-of-Flight Sensors Connections Schematic
+the image below shows how all power components connect to each other. See full image in [../../../docs/assets/electronics-assets/rail-bot-schematics-assets/vl53l0x-sensor-breakouts-connections-schematic-1.png](../../../docs/assets/electronics-assets/rail-bot-schematics-assets/vl53l0x-sensor-breakouts-connections-schematic-1.png).
+
+<div align=center>
+<img src="../../../docs/assets/electronics-assets/rail-bot-schematics-assets/vl53l0x-sensor-breakouts-connections-schematic-1.png" alt="Rail Bot Time-of-Flight Sensors Connections Schematic Image">
+</div>
+<br/><br/>
+
+## Rail Bot Motor Components Connections Schematic
+the image below shows how all power components connect to each other. See full image in [../../../docs/assets/electronics-assets/rail-bot-schematics-assets/drv8833-motor-driver-breakout-connections-schematic-1.png](../../../docs/assets/electronics-assets/rail-bot-schematics-assets/drv8833-motor-driver-breakout-connections-schematic-1.png).
+
+<div align=center>
+<img src="../../../docs/assets/electronics-assets/rail-bot-schematics-assets/drv8833-motor-driver-breakout-connections-schematic-1.png" alt="Rail Bot Motor Components Connections Schematic Image">
+</div>
+<br/><br/>
