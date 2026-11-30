@@ -7,6 +7,7 @@ Details on how the components are established section-by-section below.
 | Reference | Description											|
 | :-------: | :---------------------------------------------------: |
 | `BT`		| 18650 3.7V 5800mAh Li-ion Battery						|
+| `SW`		| Panel-Mount SPST KCD-008 6A 250V-AC Rocker Switch		|
 | `BBC1`	| B6284 Adjustable Output Buck-Boost Converter Module	|
 | `BBC2`	| XL63020 Buck-Boost Converter Module					|
 | `MCU`		| ESP32-C3 Super Mini									|

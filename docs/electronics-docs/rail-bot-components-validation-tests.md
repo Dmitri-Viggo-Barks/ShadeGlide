@@ -25,6 +25,7 @@ The following equipment are needed for testing:
     <li><a href="#motor-driver-drv8833-h-bridge-motor-driver-breakout-module">Motor Driver: DRV8833 H-Bridge Motor Driver Breakout Module</a></li>
     <li><a href="#dc-motor-ga12-n20-1100-rr-dc-micro-motor">DC Motor: GA12-N20 1:100 RR DC Micro Motor</a></li>
     <li><a href="#status-led-through-hole-led">Status LED: Through-Hole LED</a></li>
+    <li><a href="#main-power-switch-panel-mount-spst-kcd-008-6a-250v-ac-rocker-switch">Main Power Switch Panel-Mount SPST KCD-008 6A 250V AC Rocker Switch</a></li>
   </ol>
 </details>
 </div>
@@ -368,6 +369,40 @@ Proceed to the next tests only after the board passes the `Physical Inspection` 
 ### End of Tests
 <p align="right">(<a href="#component-list">back to components list</a>)</p>
 <br/>
+
+
+## Main Power Switch: Panel-Mount SPST KCD-008 6A 250V-AC Rocker Switch
+- [X] Physical Inspection
+    - [X] No cracks, dents, or melted deformation on the plastic housing and rocker actuator
+    - [X] Two metal terminals are present (center and one outer pin) and firmly seated with no wobble
+    - [X] Terminals are straight, clean, and free of oxidation or corrosion
+    - [X] Rocker actuator toggles smoothly between ON and OFF positions with a click
+
+<br/>
+
+Proceed to the next tests only after the switch passes the `Physical Inspection` test. Set a digital multimeter to **Continuity Mode** (or lowest resistance range, $\Omega$) and connect the probes across the two present pins of the switch.
+
+- [X] Continuity & Switching Action (Unpowered)
+    - [X] Multimeter reads open circuit with no continuity if switch is turned off
+    - [X] Multimeter reads short circuit with continuity 
+    - [X] Near-zero resistance ($< 0.5\,\Omega$) when switch is turned on
+    - [X] Gently wiggling or pressing the edge of the actuator while in the `ON` position does not interrupt continuity or spike resistance
+
+<br/>
+
+Proceed to the next tests only after the switch passes the `Continuity & Switching Action` test. Connect the switch in series between a controlled DC power supply (set to $3.7\text{V}$, current limit set to $1.0\text{A}$) and a test load drawing approximately $0.8\text{A} - 1.0\text{A}$ (e.g., a $3.9\,\Omega$ to $4.7\,\Omega$ power resistor rated $\ge 5\text{W}$, or both buck-boost converters under expected bot load). Positive terminal (power supply) connects to the center pin, and the outer pin connects to the positive input of the load.
+
+- [X] Loaded Voltage Drop & Thermal Check
+    - [X] $0\text{V}$ measured across the load when switch is turned off
+    - [X] Voltage drop measured directly across the two switch pins is negligible ($< 50\text{mV}$ at $\sim 1\text{A}$) when switch is turned on
+    - [X] After $2 - 3\text{ minutes}$ of continuous load, the switch housing and terminals have no noticeable heating
+
+<br/>
+
+### End of Tests
+<p align="right">(<a href="#component-list">back to components list</a>)</p>
+<br/>
+
 
 
 ---
