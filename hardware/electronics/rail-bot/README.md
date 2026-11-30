@@ -8,7 +8,7 @@ Refer to the references below to determine components to be connected in the sch
 
 | Component							| Reference | Description											|
 | :-------------------------------: | :-------: | :---------------------------------------------------: |
-| Battery Cell						| `BT`		| 18650 3.7V 5800mAh Li-ion Battery						|
+| Battery Cell						| `BT`		| 18650 3.7V 9900mAh Li-ion Battery						|
 | Manual Power Switch				| `SW`		| Panel-Mount SPST KCD-008 6A 250V-AC Rocker Switch		|
 | Buck-Boost Converter (Logic Side)	| `BBC1`	| B6284 Adjustable Output Buck-Boost Converter Module	|
 | Buck-Boost Converter (Motor Side)	| `BBC2`	| XL63020 Buck-Boost Converter Module					|
