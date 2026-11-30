@@ -123,8 +123,9 @@ Use a <strong>18650 Protected 3.7V 2200mAh Lithium-ion Battery</strong> for both
 ```mermaid
 timeline
     title Project Overview Timeline
-    section CURRENT
+    section FINISHED
         MILESTONE 1 : Determine Rail Bot Electronic Components
+    section CURRENT
         MILESTONE 2 : Develop Rail Bot Firmware
     section UPCOMING
         MILESTONE 3 : Determine Smart Switch Electronic Components
@@ -137,15 +138,17 @@ timeline
 
 
 <details>
-<summary><strong><i>(CURRENT)</i> MILESTONE 1: Determine Rail Bot Electronic Components</strong></summary>
+<summary><strong><i>(FINISED)</i> MILESTONE 1: Determine Rail Bot Electronic Components</strong></summary>
 
-- [ ] Acquire Electronic Components
-- [ ] Test and Validate Electronic Components
-- [ ] Prototype Testing
+
+- [X] Acquire Electronic Components
+- [X] Test and Validate Electronic Components
+- [X] Prototype Testing
 
 </details>
 <details>
 <summary><strong><i>(CURRENT)</i> MILESTONE 2: Develop Rail Bot Firmware</strong></summary>
+
 
 - [ ] Driver development and Testing
 - [ ] BLE Communication
