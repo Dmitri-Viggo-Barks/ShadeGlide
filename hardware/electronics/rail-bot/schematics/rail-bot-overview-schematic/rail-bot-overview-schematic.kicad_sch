@@ -2282,6 +2282,17 @@
 		)
 		(uuid "3272e115-dd62-4fe2-93f8-94c7a53d0838")
 	)
+	(text "Leaded Metal Film Resistor"
+		(exclude_from_sim no)
+		(at 99.06 108.204 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 0 100 100 1)
+			)
+		)
+		(uuid "4e226b1a-742b-4f5d-abc5-9986f939f646")
+	)
 	(text " Buck-Boost Converter Module"
 		(exclude_from_sim no)
 		(at 38.862 50.038 0)
@@ -2479,6 +2490,16 @@
 	)
 	(wire
 		(pts
+			(xy 101.6 115.57) (xy 115.57 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0b0cc774-ce46-43bc-a63c-6fc8030e058c")
+	)
+	(wire
+		(pts
 			(xy 76.2 34.29) (xy 76.2 68.58)
 		)
 		(stroke
@@ -2639,16 +2660,6 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 115.57) (xy 87.63 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "38edbed6-f5d4-4e12-bc67-c9cf6db8c51a")
-	)
-	(wire
-		(pts
 			(xy 43.18 111.76) (xy 53.34 111.76)
 		)
 		(stroke
@@ -2679,13 +2690,13 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 92.71) (xy 81.28 115.57)
+			(xy 81.28 92.71) (xy 81.28 104.14)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "48bf9131-3c48-45c8-9844-21a8e1b398be")
+		(uuid "48afcd22-4288-40b5-9faa-4f1e3da0b898")
 	)
 	(wire
 		(pts
@@ -2849,6 +2860,16 @@
 	)
 	(wire
 		(pts
+			(xy 81.28 115.57) (xy 93.98 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7c0f6708-872b-45c3-bd29-0baefb0ded4b")
+	)
+	(wire
+		(pts
 			(xy 86.36 31.75) (xy 86.36 41.91)
 		)
 		(stroke
@@ -2886,16 +2907,6 @@
 			(type default)
 		)
 		(uuid "8d3d223b-e809-47ec-86e8-b956fe64a46e")
-	)
-	(wire
-		(pts
-			(xy 95.25 115.57) (xy 102.87 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8e7d3a84-c3dc-4e89-a18c-87da6ea65e4f")
 	)
 	(wire
 		(pts
@@ -2966,16 +2977,6 @@
 			(type default)
 		)
 		(uuid "a77a7131-ab53-438e-a0c7-98a146df46d3")
-	)
-	(wire
-		(pts
-			(xy 110.49 115.57) (xy 115.57 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ab639bfa-700b-43d7-bc65-096be264a1a8")
 	)
 	(wire
 		(pts
@@ -3116,6 +3117,16 @@
 			(type default)
 		)
 		(uuid "eac82cd9-6bbf-4f2d-b99d-21c8d9e9f52c")
+	)
+	(wire
+		(pts
+			(xy 81.28 111.76) (xy 81.28 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ed74f572-88ee-4529-90b2-b24853176258")
 	)
 	(wire
 		(pts
@@ -3452,7 +3463,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 106.68 115.57 90)
+		(at 81.28 107.95 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3462,17 +3473,18 @@
 		(dnp no)
 		(uuid "16c546dd-1c0b-41e9-bb04-6cd84cf3cfd8")
 		(property "Reference" "R"
-			(at 106.68 118.11 90)
+			(at 79.248 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
-		(property "Value" "250mW 220Ω Fixed Axial-Leaded Metal Film Resistor"
-			(at 106.68 120.65 90)
+		(property "Value" "250mW 220Ω Fixed Axial-"
+			(at 83.566 105.918 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3480,10 +3492,11 @@
 					(size 1.27 1.27)
 					(color 0 100 100 1)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
-			(at 106.68 117.348 90)
+			(at 79.502 107.95 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3494,7 +3507,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 106.68 115.57 0)
+			(at 81.28 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3505,7 +3518,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 106.68 115.57 0)
+			(at 81.28 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4106,7 +4119,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 91.44 115.57 0)
+		(at 97.79 115.57 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4116,7 +4129,7 @@
 		(dnp no)
 		(uuid "add9deac-37c0-4770-8500-29ba70caf61b")
 		(property "Reference" "STATLED"
-			(at 91.44 109.982 0)
+			(at 104.648 119.126 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4126,7 +4139,7 @@
 			)
 		)
 		(property "Value" "5mm Through-Hole Red LED"
-			(at 90.424 112.268 0)
+			(at 103.632 121.412 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4137,7 +4150,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 91.44 115.57 0)
+			(at 97.79 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4148,7 +4161,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 91.44 115.57 0)
+			(at 97.79 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4159,7 +4172,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 91.44 115.57 0)
+			(at 97.79 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4170,7 +4183,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 91.44 115.57 0)
+			(at 97.79 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
