@@ -3500,8 +3500,8 @@
 				)
 			)
 		)
-		(property "Value" "GND (Motor)"
-			(at 34.29 73.66 0)
+		(property "Value" "B6284o Adjustable Output"
+			(at 56.642 47.752 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
