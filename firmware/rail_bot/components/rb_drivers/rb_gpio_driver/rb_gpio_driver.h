@@ -10,8 +10,9 @@ typedef enum {
 } rb_gpio_direction_t;
 
 typedef enum {
-	RB_GPIO_HIGH = 1,
-	RB_GPIO_LOW = 0
+	RB_GPIO_HIGH,
+	RB_GPIO_LOW,
+	RB_GPIO_LEVEL_ERR
 } rb_gpio_level_t;
 
 typedef enum {
@@ -27,10 +28,19 @@ typedef enum {
 	RB_GPIO_DRIVE40MA = 3
 } rb_gpio_drive_t;
 
+typedef enum {
+	RB_GPIO_NO_ERR,
+	RB_GPIO_INVALID_PIN_NUMBER,
+	RB_GPIO_INVALID_DIRECTION,
+	RB_GPIO_INVALID_LEVEL,
+	RB_GPIO_INVALID_PULL,
+	RB_GPIO_INVALID_DRIVE
+} rb_gpio_err_t;
 
-void rb_gpio_set_direction			(uint8_t gpio_num, rb_gpio_direction_t direction, rb_gpio_pull_t pull, rb_gpio_drive_t drive);
-void rb_gpio_set_level				(uint8_t gpio_num, rb_gpio_level_t level);
-rb_gpio_level_t rb_gpio_get_level	(uint8_t gpio_num);
+
+rb_gpio_err_t 	rb_gpio_set_direction	(uint8_t gpio_num, rb_gpio_direction_t direction, rb_gpio_pull_t pull, rb_gpio_drive_t drive);
+rb_gpio_err_t 	rb_gpio_set_level		(uint8_t gpio_num, rb_gpio_level_t level);
+rb_gpio_level_t rb_gpio_get_level		(uint8_t gpio_num);
 
 /* 
 rb_gpio_get_level checks the actual physical voltage level, 
