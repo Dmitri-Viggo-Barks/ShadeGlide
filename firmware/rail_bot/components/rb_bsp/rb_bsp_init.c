@@ -1,13 +1,12 @@
 #include "rb_bsp_init.h"
 #include "rb_config.h"
-#include "rb_gpio_driver.h"
 
 #include <stdint.h>
 #include <stddef.h>
 
 
 
-#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof((arr)[0]))
+#define ARRAY_SIZE(arr) ( sizeof(arr) / sizeof((arr)[0]) )
 
 
 static const uint8_t rb_config_gpio_output_pins[] = {
