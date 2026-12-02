@@ -21,7 +21,7 @@
 
 
 static inline bool is_valid_gpio_pin(uint8_t gpio_num){
-	return (gpio_num >= 0U && gpio_num < TOTAL_GPIO_PIN_COUNT);
+	return (gpio_num < TOTAL_GPIO_PIN_COUNT);
 }
 
 static inline bool is_valid_gpio_direction(rb_gpio_direction_t direction){
