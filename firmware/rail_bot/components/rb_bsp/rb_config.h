@@ -12,36 +12,36 @@ Sections: add "TODO" if not configured, add "COMMENT" if comments are in it
 #ifndef RB_CONFIG_H
 #define RB_CONFIG_H
 
-// Hardware Config
-#define BOT_I2C_SDA_GPIO					4
-#define BOT_I2C_SCL_GPIO 					3
+// Hardware Config for GPIO pins
+#define RB_I2C_SDA_GPIO						4U
+#define RB_I2C_SCL_GPIO 					3U
 
-#define BOT_TOF_1_XSHUT_GPIO 				1
-#define BOT_TOF_2_XSHUT_GPIO 				0
+#define RB_TOF1_XSHUT_GPIO 					1U
+#define RB_TOF2_XSHUT_GPIO 					0U
 
-#define BOT_MD_IN1_GPIO 					20
-#define BOT_MD_IN2_GPIO 					21
-#define BOT_MD_SLEEP_GPIO 					5
+#define RB_MD_IN1_GPIO 						20U
+#define RB_MD_IN2_GPIO 						21U
+#define RB_MD_SLEEP_GPIO 					5U
 
-#define BOT_STATLED_GPIO 					10
+#define RB_STATLED_GPIO 					10U
 
 // I2C Config
-#define BOT_I2C_FREQUENCY_HZ 				100000U
+#define RB_I2C_FREQUENCY_VAL_HZ 			100000U
 // COMMENT: Test if 400kHz could be used, since there are 2 VL53L0X sensors...
 
-#define BOT_TOF_DEF_ADDR 					0x29U
+#define RB_TOF_DEF_ADDR 					0x29U
 
 // ToF Sensor Config
-#define BOT_TOF_XSHUT_EN 					1
-#define BOT_TOF_XSHUT_DIS 					0
+#define RB_TOF_XSHUT_EN 					1U
+#define RB_TOF_XSHUT_DIS 					0U
 
 // Motor Driver Config
-#define BOT_MD_EN 							1
-#define BOT_MD_SLEEP 						0
+#define RB_MD_EN 							1U
+#define RB_MD_SLEEP 						0U
 
 // Status LED Config
-#define BOT_LED_ON 							1
-#define BOT_LED_OFF 						0
+#define RB_STATLED_ON 						1U
+#define RB_STATLED_OFF 						0U
 
 // BLE Config
 

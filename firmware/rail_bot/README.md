@@ -3,6 +3,7 @@
 ## Firmware Framework
 The firmware for the Rail bot uses a combination of two development frameworks, acting as a hybrid functioning together. A <strong>Bare-Metal Approach</strong> framework is used on implementations that require no relatively complex workflow or dependencies. Then the <strong>ESP-IDF API</strong> framework is used on the rest of the implementations, including the startup behavior and entry, BLE communications, and other implementations that require a heavy load of dependencies which the ESP-IDF API conveniently provides.
 
+
 <br/>
 
 ## Category Directories
@@ -20,17 +21,17 @@ The firmware files are divided into four directories based on their use as categ
 ## Programming Implementation
 Below enumerates how each firmware source is programmed:
 
-| Sources				| Implementation	|
-| :-------------------: | :---------------: |
-| `main.c`				| ESP-IDF API		|
-| `bot_controller.c`	| Standard C		|
-| `rb_config.h`			| Macros			|
-| `rb_ble_comms/`		| ESP-IDF API		|
-| `rb_motor_driver/`	| Bare-Metal C		|
-| `rb_i2c_driver/`		| Bare-Metal C		|
-| `rb_gpio_driver/`		| Bare-Metal C		|
-| `rb_vl53l0x_driver/`	| Standard C		|
-| `status-indicator/`	| Bare-Metal C		|
+| Sources							| Implementation		|
+| :-------------------------------: | :-------------------: |
+| `main/main.c`						| ESP-IDF HAL			|
+| `main/bot_controller.c`			| Standard / Regular	|
+| `rb_bsp/`							| Bare-Metal			|
+| `rb_services/rb_ble_comms/`		| ESP-IDF HAL			|
+| `rb_drivers/rb_motor_driver/`		| Bare-Metal			|
+| `rb_drivers/rb_i2c_driver/`		| Bare-Metal			|
+| `rb_drivers/rb_gpio_driver/`		| Bare-Metal			|
+| `rb_drivers/rb_vl53l0x_driver/`	| Standard / Regular	|
+| `rb_soc/`							| Bare-Metal & Macros	|
 
 <br/>
 
@@ -38,9 +39,10 @@ Below enumerates how each firmware source is programmed:
 The dropdown below shows the planned structure of the codebase.
 
 <details>
-	<summary>File Structure</summary>
+	<summary>File Structure (Text File Tree Format)</summary>
 
 ```
+	(NOT FINAL SUBJECT TO CHANGE)
 		rail-bot/
 		│
 		├── main/
@@ -117,6 +119,14 @@ The dropdown below shows the planned structure of the codebase.
 		│
 		└── CMakeLists.txt
 ```
+</details>
+
+<details>
+	<summary>File Structure (Excalidraw Diagram PNG Format)</summary>
+&emsp;	(NOT FINAL SUBJECT TO CHANGE)
+	<div align=center>
+	<img src="../../docs/assets/firmware-assets/rail-bot-assets/rail_bot_file_structure_diagram.png" alt="Rail Bot File Structure Diagram Image">
+	</div>
 </details>
 
 <br/>

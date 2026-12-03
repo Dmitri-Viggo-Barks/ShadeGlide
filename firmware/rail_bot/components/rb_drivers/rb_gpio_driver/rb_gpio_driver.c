@@ -2,10 +2,11 @@
 #include "rb_gpio_driver.h"
 
 #include <stdint.h>
+#include <stdbool.h>
 
 
 
-#define GPIO_PIN_COUNT						22U
+#define TOTAL_GPIO_PIN_COUNT				22U
 
 #define IO_MUX_GPIO_MCU_SEL_GPIO_FUNC		1U
 
@@ -16,6 +17,55 @@
 
 #define GPIO_OUT_W1TS_VAL					1U
 #define GPIO_OUT_W1TC_VAL					1U
+
+
+
+static inline bool is_valid_gpio_pin(uint8_t gpio_num){
+	return (gpio_num < TOTAL_GPIO_PIN_COUNT);
+}
+
+static inline bool is_valid_gpio_direction(rb_gpio_direction_t direction){
+	switch(direction){
+		case RB_GPIO_INPUT:
+		case RB_GPIO_OUTPUT:
+			return true;
+		default:
+			return false;
+	}
+}
+
+static inline bool is_valid_gpio_level(rb_gpio_level_t level){
+	switch (level){
+		case RB_GPIO_HIGH:
+		case RB_GPIO_LOW:
+			return true;
+		default:
+			return false;
+	}
+}
+
+static inline bool is_valid_gpio_pull(rb_gpio_pull_t pull){
+	switch (pull){
+		case RB_GPIO_PULLUP:
+		case RB_GPIO_PULLDOWN:
+		case RB_GPIO_PULLNONE:
+			return true;
+		default:
+			return false;
+	}
+}
+
+static inline bool is_valid_gpio_drive(rb_gpio_drive_t drive){
+	switch(drive){
+		case RB_GPIO_DRIVE5MA:
+		case RB_GPIO_DRIVE10MA:
+		case RB_GPIO_DRIVE20MA:
+		case RB_GPIO_DRIVE40MA:
+			return true;
+		default:
+			return false;
+	}
+}
 
 
 
@@ -58,9 +108,18 @@ static void gpio_set_drive(uint8_t gpio_num, rb_gpio_drive_t drive){
 
 
 
-void rb_gpio_set_direction(uint8_t gpio_num, rb_gpio_direction_t direction, rb_gpio_pull_t pull, rb_gpio_drive_t drive) {
-	if (gpio_num >= GPIO_PIN_COUNT){
-		return;
+rb_gpio_err_t rb_gpio_set_direction(uint8_t gpio_num, rb_gpio_direction_t direction, rb_gpio_pull_t pull, rb_gpio_drive_t drive) {
+	if (!is_valid_gpio_pin(gpio_num)){
+		return RB_GPIO_INVALID_PIN_NUMBER;
+	}
+	else if (!is_valid_gpio_direction(direction)){
+		return RB_GPIO_INVALID_DIRECTION;
+	}
+	else if (!is_valid_gpio_pull(pull)){
+		return RB_GPIO_INVALID_PULL;
+	}
+	else if ((!is_valid_gpio_drive(drive))){
+		return RB_GPIO_INVALID_DRIVE;
 	}
 
 	gpio_select_gpio_func(gpio_num);
@@ -80,11 +139,15 @@ void rb_gpio_set_direction(uint8_t gpio_num, rb_gpio_direction_t direction, rb_g
 
 	IO_MUX_GPIOn_REG(gpio_num) |= IO_MUX_GPIO_FUN_IE_MASK;
 
+	return RB_GPIO_NO_ERR;
 }
 
-void rb_gpio_set_level(uint8_t gpio_num, rb_gpio_level_t level){
-	if (gpio_num >= GPIO_PIN_COUNT){
-		return;
+rb_gpio_err_t rb_gpio_set_level(uint8_t gpio_num, rb_gpio_level_t level){
+	if (!is_valid_gpio_pin(gpio_num)){
+		return RB_GPIO_INVALID_PIN_NUMBER;
+	}
+	else if (!is_valid_gpio_level(level)){
+		return RB_GPIO_INVALID_LEVEL;
 	}
 
 	if (level == RB_GPIO_HIGH){
@@ -93,6 +156,8 @@ void rb_gpio_set_level(uint8_t gpio_num, rb_gpio_level_t level){
 	else if (level == RB_GPIO_LOW){
 		GPIO_OUT_W1TC_REG = (GPIO_OUT_W1TC_VAL << gpio_num);
 	}
+
+	return RB_GPIO_NO_ERR;
 }
 
 /* 
@@ -103,8 +168,8 @@ output voltage output reading is needed, have
 */
 
 rb_gpio_level_t rb_gpio_get_level(uint8_t gpio_num){
-	if (gpio_num >= GPIO_PIN_COUNT){
-		return RB_GPIO_LOW;		// temporary fall back, find a way to use a better checking method
+	if (!is_valid_gpio_pin(gpio_num)){
+		return RB_GPIO_LEVEL_ERR;
 	}
 
 	if ((GPIO_IN_REG >> gpio_num) & 1U){
