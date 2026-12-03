@@ -21,10 +21,10 @@ void app_main(void){
 	}
 
 	while (1){
-		rb_gpio_set_level(BOT_STATLED_GPIO, RB_GPIO_HIGH);
+		rb_gpio_set_level(RB_STATLED_GPIO, RB_GPIO_HIGH);
 		vTaskDelay(pdMS_TO_TICKS(1000));
 
-		rb_gpio_set_level(BOT_STATLED_GPIO, RB_GPIO_LOW);
+		rb_gpio_set_level(RB_STATLED_GPIO, RB_GPIO_LOW);
 		vTaskDelay(pdMS_TO_TICKS(1000));
 	}
 }

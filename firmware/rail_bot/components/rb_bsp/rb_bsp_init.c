@@ -10,17 +10,17 @@
 
 
 static const uint8_t rb_config_gpio_output_pins[] = {
-	BOT_MD_SLEEP_GPIO,
-	BOT_MD_IN1_GPIO,
-	BOT_MD_IN2_GPIO,
-	BOT_TOF_1_XSHUT_GPIO,
-	BOT_TOF_2_XSHUT_GPIO,
-	BOT_STATLED_GPIO
+	RB_MD_SLEEP_GPIO,
+	RB_MD_IN1_GPIO,
+	RB_MD_IN2_GPIO,
+	RB_TOF1_XSHUT_GPIO,
+	RB_TOF2_XSHUT_GPIO,
+	RB_STATLED_GPIO
 };
 
 static const uint8_t rb_config_gpio_input_pins[] = {
-	BOT_I2C_SCL_GPIO,
-	BOT_I2C_SDA_GPIO
+	RB_I2C_SCL_GPIO,
+	RB_I2C_SDA_GPIO
 };
 
 
