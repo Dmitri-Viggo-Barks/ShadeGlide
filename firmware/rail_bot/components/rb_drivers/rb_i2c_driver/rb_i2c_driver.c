@@ -166,7 +166,7 @@ rb_i2c_err_t rb_i2c_write(uint8_t device_addr, const uint8_t *data, uint16_t len
 	return RB_I2C_NO_ERR;
 }
 
-rb_i2c_err_t rb_i2c_read(uint8_t device_addr, const uint8_t *data, uint16_t length){
+rb_i2c_err_t rb_i2c_read(uint8_t device_addr, uint8_t *data, uint16_t length){
 	
 	return RB_I2C_NO_ERR;
 }

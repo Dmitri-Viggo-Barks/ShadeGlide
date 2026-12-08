@@ -29,9 +29,7 @@ typedef enum {
 
 
 
-rb_i2c_err_t rb_i2c_init		(uint8_t device1_addr, 
-								uint8_t device2_addr,
-								uint8_t scl_gpio_num,
+rb_i2c_err_t rb_i2c_init		(uint8_t scl_gpio_num,
 								uint8_t sda_gpio_num);
 
 rb_i2c_err_t rb_i2c_write		(uint8_t device_addr,
@@ -39,7 +37,7 @@ rb_i2c_err_t rb_i2c_write		(uint8_t device_addr,
 								uint16_t length);
 
 rb_i2c_err_t rb_i2c_read		(uint8_t device_addr,
-								const uint8_t *data,
+								uint8_t *data,
 								uint16_t length);
 
 rb_i2c_err_t rb_i2c_write_read	(uint8_t device_addr,
