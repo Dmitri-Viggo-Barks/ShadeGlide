@@ -145,10 +145,18 @@ static void i2c_write_command(
 
 
 
-rb_i2c_err_t rb_i2c_init(uint8_t device1_addr, uint8_t device2_addr, uint8_t scl_gpio_num, uint8_t sda_gpio_num){
-	is_valid_gpio_pin(scl_gpio_num);
-	is_valid_gpio_pin(sda_gpio_num);
-
+rb_i2c_err_t rb_i2c_init(uint8_t scl_gpio_num, uint8_t sda_gpio_num){
+	if ((!is_valid_gpio_pin(scl_gpio_num) || 
+		!is_valid_gpio_pin(sda_gpio_num)) ||
+		(scl_gpio_num == sda_gpio_num)) 
+		return RB_I2C_INVALID_GPIO_NUM;
+	if (scl_gpio_num != 3U || sda_gpio_num != 4U)
+		return RB_I2C_INVALID_GPIO_NUM;
+	/* About the `if` statement above, its not an actual logic
+	check, just used for the bot's GPIO assignment check during
+	runtime. maybe I'll implement something better in the future.
+	- barks */
+	
 	assert(scl_gpio_num == 3U && sda_gpio_num == 4U);
 
 	i2c_configure_gpio(scl_gpio_num, sda_gpio_num);
