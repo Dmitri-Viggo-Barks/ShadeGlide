@@ -6,22 +6,8 @@
 
 
 
-#define TOTAL_GPIO_PIN_COUNT						22U
-
-#define RB_IO_MUX_GPIO_MCU_SEL_GPIO_FUNC			1U
-
-#define RB_GPIO_MATRIX_SIMPLE_GPIO_OUT_PERI			128U
-#define RB_GPIO_ENABLE_W1TS_REG_VAL    				1U
-
-#define RB_GPIO_ENABLE_W1TC_REG_VAL					1U
-
-#define RB_GPIO_OUT_W1TS_VAL						1U
-#define RB_GPIO_OUT_W1TC_VAL						1U
-
-
-
 static inline bool is_valid_gpio_pin(uint8_t gpio_num){
-	return (gpio_num < TOTAL_GPIO_PIN_COUNT);
+	return (gpio_num < RB_TOTAL_GPIO_PIN_COUNT);
 }
 
 static inline bool is_valid_gpio_direction(rb_gpio_direction_t direction){
