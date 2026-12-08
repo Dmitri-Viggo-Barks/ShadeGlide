@@ -6,6 +6,7 @@
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "rb_i2c_driver.h"
 
 
 
@@ -13,18 +14,35 @@ void app_main(void){
 	rb_gpio_err_t err = rb_bsp_init();
 
 	if (err != RB_GPIO_NO_ERR){
-		/*
-		BSP initialization failure behavior, don't proceed with
-		the normal application behavior unless this check is aight
-		*/
-		return;
+		while (1){
+			rb_gpio_set_level(RB_STATLED_GPIO, RB_GPIO_HIGH);
+			vTaskDelay(pdMS_TO_TICKS(5000));
+
+			rb_gpio_set_level(RB_STATLED_GPIO, RB_GPIO_LOW);
+			vTaskDelay(pdMS_TO_TICKS(500));
+		}
+	}
+
+	rb_i2c_err_t i2c_err = rb_i2c_init(RB_I2C_SCL_GPIO, RB_I2C_SDA_GPIO);
+
+
+	
+	if (i2c_err != RB_I2C_NO_ERR){
+		while (1){
+			rb_gpio_set_level(RB_STATLED_GPIO, RB_GPIO_HIGH);
+			vTaskDelay(pdMS_TO_TICKS(250));
+
+			rb_gpio_set_level(RB_STATLED_GPIO, RB_GPIO_LOW);
+			vTaskDelay(pdMS_TO_TICKS(250));
+		}
 	}
 
 	while (1){
 		rb_gpio_set_level(RB_STATLED_GPIO, RB_GPIO_HIGH);
-		vTaskDelay(pdMS_TO_TICKS(1000));
+		vTaskDelay(pdMS_TO_TICKS(2000));
 
 		rb_gpio_set_level(RB_STATLED_GPIO, RB_GPIO_LOW);
 		vTaskDelay(pdMS_TO_TICKS(1000));
 	}
+	return;
 }
