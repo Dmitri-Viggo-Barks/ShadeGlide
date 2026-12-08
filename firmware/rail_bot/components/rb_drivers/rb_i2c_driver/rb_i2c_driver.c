@@ -30,7 +30,7 @@ static void i2c_configure_gpio_mux(uint8_t gpio_num){
 static void i2c_configure_gpio_input(uint8_t gpio_num, uint8_t signal_num){
 	assert(signal_num == 53U || signal_num == 54U);
 	
-	uint32_t reg = RB_GPIO_FUNCn_OUT_SEL_CFG_REG(signal_num);
+	uint32_t reg = RB_GPIO_FUNCn_IN_SEL_CFG_REG(signal_num);
 
 	reg &= ~(RB_GPIO_FUNC_IN_SEL_MASK |
 			RB_GPIO_SIG_IN_SEL_MASK);
