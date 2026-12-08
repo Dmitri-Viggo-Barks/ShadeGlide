@@ -95,18 +95,14 @@ static void gpio_set_drive(uint8_t gpio_num, rb_gpio_drive_t drive){
 
 
 rb_gpio_err_t rb_gpio_set_direction(uint8_t gpio_num, rb_gpio_direction_t direction, rb_gpio_pull_t pull, rb_gpio_drive_t drive) {
-	if (!is_valid_gpio_pin(gpio_num)){
+	if (!is_valid_gpio_pin(gpio_num)) 
 		return RB_GPIO_INVALID_PIN_NUMBER;
-	}
-	else if (!is_valid_gpio_direction(direction)){
+	if (!is_valid_gpio_direction(direction))
 		return RB_GPIO_INVALID_DIRECTION;
-	}
-	else if (!is_valid_gpio_pull(pull)){
+	if (!is_valid_gpio_pull(pull))
 		return RB_GPIO_INVALID_PULL;
-	}
-	else if ((!is_valid_gpio_drive(drive))){
+	if ((!is_valid_gpio_drive(drive)))
 		return RB_GPIO_INVALID_DRIVE;
-	}
 
 	gpio_select_gpio_func(gpio_num);
 	gpio_set_pull(gpio_num, pull);
@@ -129,19 +125,15 @@ rb_gpio_err_t rb_gpio_set_direction(uint8_t gpio_num, rb_gpio_direction_t direct
 }
 
 rb_gpio_err_t rb_gpio_set_level(uint8_t gpio_num, rb_gpio_level_t level){
-	if (!is_valid_gpio_pin(gpio_num)){
+	if (!is_valid_gpio_pin(gpio_num))
 		return RB_GPIO_INVALID_PIN_NUMBER;
-	}
-	else if (!is_valid_gpio_level(level)){
+	if (!is_valid_gpio_level(level))
 		return RB_GPIO_INVALID_LEVEL;
-	}
 
-	if (level == RB_GPIO_HIGH){
+	if (level == RB_GPIO_HIGH)
 		RB_GPIO_OUT_W1TS_REG = (RB_GPIO_OUT_W1TS_VAL << gpio_num);
-	}
-	else if (level == RB_GPIO_LOW){
+	else if (level == RB_GPIO_LOW)
 		RB_GPIO_OUT_W1TC_REG = (RB_GPIO_OUT_W1TC_VAL << gpio_num);
-	}
 
 	return RB_GPIO_NO_ERR;
 }
@@ -154,13 +146,11 @@ output voltage output reading is needed, have
 */
 
 rb_gpio_level_t rb_gpio_get_level(uint8_t gpio_num){
-	if (!is_valid_gpio_pin(gpio_num)){
+	if (!is_valid_gpio_pin(gpio_num))
 		return RB_GPIO_LEVEL_ERR;
-	}
 
-	if ((RB_GPIO_IN_REG >> gpio_num) & 1U){
+	if ((RB_GPIO_IN_REG >> gpio_num) & 1U)
 		return RB_GPIO_HIGH;
-	}
 
 	return RB_GPIO_LOW;
 }
