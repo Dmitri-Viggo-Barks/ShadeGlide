@@ -5,7 +5,12 @@ idf_component_register(
     INCLUDE_DIRS 
         "."
 
-    PRIV_REQUIRES
+    REQUIRES
         rb_gpio_driver
         rb_i2c_driver
+
+
+    # PRIV_REQUIRES
+    #     rb_gpio_driver
+    #     rb_i2c_driver
 )
