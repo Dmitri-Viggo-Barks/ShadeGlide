@@ -5,6 +5,18 @@
 
 
 
+#define RB_I2C_SCL_SIGNAL							53U
+#define RB_I2C_SDA_SIGNAL							54U
+
+
+#define RB_I2C_CMD_WRITE_OP_CODE					1U
+#define RB_I2C_CMD_STOP_OP_CODE						2U
+#define RB_I2C_CMD_READ_OP_CODE						3U
+#define RB_I2C_CMD_END_OP_CODE						4U
+#define RB_I2C_CMD_RSTART_OP_CODE					6U
+
+
+
 typedef enum {
 	RB_I2C_NO_ERR,
 	RB_I2C_INVALID_ARG,
@@ -17,7 +29,10 @@ typedef enum {
 
 
 
-rb_i2c_err_t rb_i2c_init		(void);
+rb_i2c_err_t rb_i2c_init		(uint8_t device1_addr, 
+								uint8_t device2_addr,
+								uint8_t scl_gpio_num,
+								uint8_t sda_gpio_num);
 
 rb_i2c_err_t rb_i2c_write		(uint8_t device_addr,
 								const uint8_t *data,

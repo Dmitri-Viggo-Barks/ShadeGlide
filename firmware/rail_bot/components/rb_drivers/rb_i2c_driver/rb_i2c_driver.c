@@ -1,19 +1,75 @@
+#include "rb_esp32c3_gpio_regs.h"
 #include "rb_esp32c3_i2c_regs.h"
 #include "rb_i2c_driver.h"
+#include "rb_gpio_driver.h"
 
 #include <stdint.h>
 #include <assert.h>
+#include <stdbool.h>
 
 
-#define I2C_CMD_WRITE_OP_CODE						1U
-#define I2C_CMD_STOP_OP_CODE						2U
-#define I2C_CMD_READ_OP_CODE						3U
-#define I2C_CMD_END_OP_CODE							4U
-#define I2C_CMD_RSTART_OP_CODE						6U
+
+static inline bool is_valid_gpio_pin(uint8_t gpio_num){
+	return (gpio_num < RB_TOTAL_GPIO_PIN_COUNT);
+}
+
+
+static void i2c_configure_gpio_mux(uint8_t gpio_num){
+	uint32_t reg = RB_IO_MUX_GPIOn_REG(gpio_num);
+
+	reg &= ~(RB_IO_MUX_GPIO_MCU_SEL_MASK |
+			RB_IO_MUX_GPIO_FUN_WPU_MASK |
+			RB_IO_MUX_GPIO_FUN_WPD_MASK);
+
+	reg |= (1U << RB_IO_MUX_GPIO_MCU_SEL_FIELDPOS |
+			RB_IO_MUX_GPIO_FUN_IE_MASK);
+
+	RB_IO_MUX_GPIOn_REG(gpio_num) = reg;
+}
+
+static void i2c_configure_gpio_input(uint8_t gpio_num, uint8_t signal_num){
+	assert(signal_num == 53U || signal_num == 54U);
+	
+	uint32_t reg = RB_GPIO_FUNCn_OUT_SEL_CFG_REG(signal_num);
+
+	reg &= ~(RB_GPIO_FUNC_IN_SEL_MASK |
+			RB_GPIO_SIG_IN_SEL_MASK);
+	
+	reg |= (((uint32_t)gpio_num << RB_GPIO_FUNC_IN_SEL_FIELDPOS) | 
+			(1U << RB_GPIO_SIG_IN_SEL_FIELDPOS)); 
+
+	RB_GPIO_FUNCn_IN_SEL_CFG_REG(signal_num) = reg;
+}
+
+static void i2c_configure_gpio_output(uint8_t gpio_num, uint8_t signal_num){
+	assert(signal_num == 53U || signal_num == 54U);
+
+	uint32_t reg = RB_GPIO_FUNCn_OUT_SEL_CFG_REG(gpio_num);
+
+	reg &= ~(RB_GPIO_FUNC_OUT_SEL_MASK |
+			RB_GPIO_FUNC_OEN_SEL_MASK);
+
+	reg |= ((uint32_t)signal_num << RB_GPIO_FUNC_OUT_SEL_FIELDPOS);
+
+	RB_GPIO_FUNCn_OUT_SEL_CFG_REG(gpio_num) = reg;
+}
+
 
 
 // organize syntax for readability whenn done
-// static void i2c_configure_gpio(void);
+static void i2c_configure_gpio(uint8_t scl_gpio_num, uint8_t sda_gpio_num){
+	i2c_configure_gpio_mux(scl_gpio_num);
+	i2c_configure_gpio_mux(sda_gpio_num);
+
+	RB_GPIO_PINn_REG(scl_gpio_num) |= RB_GPIO_PIN_PAD_DRIVER_MASK;
+	RB_GPIO_PINn_REG(sda_gpio_num) |= RB_GPIO_PIN_PAD_DRIVER_MASK;
+
+	i2c_configure_gpio_input(scl_gpio_num, RB_I2C_SCL_SIGNAL);
+	i2c_configure_gpio_input(sda_gpio_num, RB_I2C_SDA_SIGNAL);
+
+	i2c_configure_gpio_output(scl_gpio_num, RB_I2C_SCL_SIGNAL);
+	i2c_configure_gpio_output(sda_gpio_num, RB_I2C_SDA_SIGNAL);
+}
 
 // static void i2c_configure_clock(void);
 
@@ -89,10 +145,15 @@ static void i2c_write_command(
 
 
 
-rb_i2c_err_t rb_i2c_init(void){
-	// i2c_configure_gpio();
+rb_i2c_err_t rb_i2c_init(uint8_t device1_addr, uint8_t device2_addr, uint8_t scl_gpio_num, uint8_t sda_gpio_num){
+	is_valid_gpio_pin(scl_gpio_num);
+	is_valid_gpio_pin(sda_gpio_num);
+
+	assert(scl_gpio_num == 3U && sda_gpio_num == 4U);
+
+	i2c_configure_gpio(scl_gpio_num, sda_gpio_num);
 	// i2c_configure_clock();
-	// i2c_configure_mode();
+	//i2c_configure_mode();
 	// i2c_configure_timing();
 	// i2c_configure_filter();
 	// i2c_reset_fifo();
