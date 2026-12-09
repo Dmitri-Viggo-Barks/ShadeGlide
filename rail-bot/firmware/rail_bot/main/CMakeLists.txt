@@ -8,8 +8,8 @@ idf_component_register(
     
     REQUIRES
         # rb_bsp
-        rb_gpio_driver
-        rb_i2c_driver
+        # rb_gpio_driver
+        # rb_i2c_driver
         # rb_motor_driver
         # rb_vl53l0x_driver
         # rb_ble_comms

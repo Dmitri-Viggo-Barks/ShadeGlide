@@ -9,7 +9,7 @@ set(EXTRA_COMPONENT_DIRS
 	"components/rb_bsp"
 	
 	"components/rb_drivers/rb_gpio_driver"
-	"components/rb_drivers/rb_i2c_driver"
+	# "components/rb_drivers/rb_i2c_driver"
 	# "components/rb_drivers/rb_motor_driver"
 	# "components/rb_drivers/rb_vl53l0x_driver"
 	
