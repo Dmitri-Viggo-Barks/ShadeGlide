@@ -18,11 +18,12 @@
   <h3 align="center">ShadeGlide</h3>
 
   <p align="center">
-    An embedded systems project that includes firmware, electronics, and fabrication.
+    <i> App-controlled Curtain Bot </i>
+    <br/>
     <br />
     <a href="https://github.com/Dmitri-Viggo-Barks/ShadeGlide"><strong>Explore the repository »</strong></a>
     <br />
-    <a href="https://github.com/Dmitri-Viggo-Barks/ShadeGlide/tree/main/docs/demo.mp4">View Project Demo</a>
+    <!-- <a href="https://github.com/Dmitri-Viggo-Barks/ShadeGlide/tree/main/docs/demo.mp4">View Project Demo</a> -->
   </p>
 </div>
 
@@ -54,15 +55,23 @@
 
 </div> -->
 
-<strong>ShadeGlide</strong> is an open-source personal <strong>embedded systems</strong> project that creates a small, lightweight bot that moves from side to side along a curtain railing to <strong>open or close a curtain</strong>, <strong>wirelessly controlled</strong> by a smart switch.
+<strong>ShadeGlide</strong> is an open-source personal <strong>embedded systems</strong> project that creates a small, lightweight bot that moves from side to side along a curtain railing to <strong>open or close a curtain</strong>, <strong>wirelessly controlled</strong> by a mobile application.
 <br/>
 <br/>
-The project creates two products, a Rail Bot and a Smart Switch. Both are controlled by an <strong>ESP32-C3 Super Mini</strong> MCU, with the Smart Switch's MCU commanding the Rail Bot's MCU using <strong>Bluetooth Low Energy</strong>. The Rail Bot moves using a <strong>GA-12 N20 DC Motor</strong> driven by a <strong>DRV8833 Motor Driver Breakout Module</strong>. When the Rail Bot moves, it stops when obstructions are on its way through its <strong>VL53L0X ToF Sensor module</strong>. Both products being powered by a rechargeable Lithium-ion battery.
+The project creates two products, a Rail Bot and a Mobile Application.
+<br/>
+<br/>
+The Rail Bot is controlled by an <strong>ESP32-C3 Super Mini</strong> MCU, with the Smart Switch's MCU commanding the Rail Bot's MCU using <strong>Bluetooth Low Energy</strong>. The Rail Bot moves using a <strong>GA-12 N20 DC Motor</strong> driven by a <strong>DRV8833 Motor Driver Breakout Module</strong>. When the Rail Bot moves, it stops when obstructions are on its way through its <strong>VL53L0X ToF Sensor module</strong>. Both products being powered by a rechargeable Lithium-ion battery.
+<br/>
+<br/>
+<!-- Info about the Mobile Application @jiwooo -->
 
 
 <div align="center">
 
 <h3 align="center">Topics in this Project</h3>
+
+<!-- add topics regarding the Mobile Application @jiwooo -->
 
 ![3d--printing-topic][3d--printing-topic-Badge]
 ![bare--metal-programming-topic][bare--metal-programming-topic-Badge]
@@ -78,18 +87,21 @@ The project creates two products, a Rail Bot and a Smart Switch. Both are contro
 ![microcontroller-programming-topic][microcontroller-programming-topic-Badge]
 ![wireless-communication-topic][wireless-communication-topic-Badge]
 
-</div>
+<br/><br/>
 
 
-<div align="center">
 
-### Built With and In
+<h3 align="center"> <big> Rail Bot </big> <small> built with and in </small> </h3>
 
 ![ESP--IDF-VSCode-Extension][ESP--IDF-VSCode-Extension-Badge]![VSCode-Extension][VSCode-Extension-Badge] &ensp;
 ![KiCad][KiCad-Badge] &ensp;
 ![CMake][CMake-Badge] &ensp;
 ![C][C-Badge] &ensp;
-![RISC--V][RISC--V-Badge]
+![ESP32--C3][ESP32--C3-Badge]
+
+<h3 align="center"> <big> Mobile App </big> <small> built with and in </small> </h3>
+
+<!-- add badges for the frameworks, tools, API, or stack used to make the mobile app @jiwooo -->
 
 </div>
 
@@ -102,8 +114,7 @@ Use a <strong>18650 Protected 3.7V 2200mAh Lithium-ion Battery</strong> for both
 
 1. Install the Rail Bot on the curtain rail, ensure the wheels clinch on the railing adequately.
 2. Flip the Rail Bot's power switch on.
-3. Flip the Smart Switch's power switch on.
-4. ...
+3. ...
 
 <div align="center">
 
@@ -128,11 +139,9 @@ timeline
     section CURRENT
         MILESTONE 2 : Develop Rail Bot Firmware
     section UPCOMING
-        MILESTONE 3 : Determine Smart Switch Electronic Components
-        MILESTONE 4 : Develop Smart Switch Firmware
-        MILESTONE 5 : Fabricate Rail Bot Body
-        MILESTONE 6 : Fabricate Smart Switch Body
-        MILESTONE 7 : Deployment-Environment Testing
+        MILESTONE 3 : Develop Mobile App Firmware
+        MILESTONE 4 : Fabricate Rail Bot Body
+        MILESTONE 5 : Deployment-Environment Testing
 ```
 
 
@@ -157,29 +166,16 @@ timeline
 
 </details>
 <details>
-<summary><strong>MILESTONE 3: Determine Smart Switch Electronic Components</strong></summary>
+<summary><strong>MILESTONE 3: Develop Mobile App Firmware</strong></summary>
 
-- [ ] Acquire Electronic Components
-- [ ] Test and Validate Electronic Components
-- [ ] Prototype Testing
+<!-- add general objectives or goals for the mobile app @jiwooo -->
 
 </details>
 <details>
-<summary><strong>MILESTONE 4: Develop Smart Switch Firmware</strong></summary>
-
-- [ ] BLE Communication
-- [ ] Application Logic
-- [ ] Startup and Initialization
-
+<summary><strong>MILESTONE 4: Fabricate Rail Bot Body</strong></summary>
 </details>
 <details>
-<summary><strong>MILESTONE 5: Fabricate Rail Bot Body</strong></summary>
-</details>
-<details>
-<summary><strong>MILESTONE 6: Fabricate Smart Switch Body</strong></summary>
-</details>
-<details>
-<summary><strong>MILESTONE 7: Deployment-Environment Testing</strong></summary>
+<summary><strong>MILESTONE 5: Deployment-Environment Testing</strong></summary>
 
 - [ ] Scenario Testing
 - [ ] Troubleshooting
@@ -261,11 +257,12 @@ Distributed under the MIT License. See [`LICENSE`](../LICENSE) for more informat
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 
-## Project's Handler Contact
-Contact the Project's handler for any inquiries or concerns:<br/>
+## Project's Team Contact
+@Dmitri-Viggo-Barks:
 [![Facebook][Facebook-Profile-Badge]][Facebook-Profile-URL] &emsp;[![Instagram][Instagram-Profile-Badge]][Instagram-Profile-URL] <br/>
+&emsp;&emsp;Gmail<strong>: dmitriviggomajorenos.business@gmail.com</strong>
 
-Gmail<strong>: dmitriviggomajorenos.business@gmail.com</strong>
+@jiwooohtmlcool: <!-- add badges and gmail contact info  @jiwooo-->
 
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -318,7 +315,7 @@ The following sources are acknowledged to be useful for the development of the p
 [ESP--IDF-VSCode-Extension-Badge]: https://img.shields.io/badge/+-white?style=for-the-badge&logo=Espressif
 [VSCode-Extension-Badge]: https://custom-icon-badges.demolab.com/badge/-ESP--IDF%20VSCode%20Extension-0078d7.svg?style=for-the-badge&logo=visualstudiocode&logoColor=white
 [C-Badge]: https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white
-[RISC--V-Badge]: https://img.shields.io/badge/riscv-%23283272.svg?style=for-the-badge&logo=riscv&logoColor=white
+[ESP32--C3-Badge]: https://img.shields.io/badge/-ESP32--C3-red?style=for-the-badge&logo=espressif&logoColor=white
 
 
 [Facebook-Profile-Badge]: https://img.shields.io/badge/-Facebook%3A%20%20%20%20%20Dmitri%20Viggo%20Barks-1877F2?style=flat-square&logo=Facebook
