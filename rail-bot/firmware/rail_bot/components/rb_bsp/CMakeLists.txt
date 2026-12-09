@@ -7,7 +7,7 @@ idf_component_register(
 
     REQUIRES
         rb_gpio_driver
-        rb_i2c_driver
+        # rb_i2c_driver
 
 
     # PRIV_REQUIRES
