@@ -1,3 +1,12 @@
+SCOPE NOTICE:
+This License applies only to the Hardware Domain of ShadeGlide, which includes 
+all files under:
+- rail-bot/electronics/
+- rail-bot/fabrications/
+
+==============================================================================
+
+
                     CERN Open Hardware Licence Version 2 – Permissive
                                SPDX Identifier: CERN-OHL-P-2.0
                                           Preamble
