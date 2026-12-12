@@ -20,29 +20,3 @@ Journal sequence number be in a 3 digit format with zeroes padding to spaces unu
 &emsp; `004-title_word-title_word.md` <br/>
 &emsp; `175-title.md` <br/>
 <br/>
-
-
-
-
-## Template
-
-# `<Journal Title>`
-
-## `<Section>`
-Content
-
-### `<sub-section>`
-Content
-
-#### <i>`<sub-sub-section>`</i>
-Content
-
-#### &emsp;<i>`<sub-sub-sub-section>`</i>
-Content
-
-
-<br>
-
----
-Created: `<date: dd Month, YYYY>`; `<time of creation in 24-hr format>`  
-Author: `<Author Username>`
