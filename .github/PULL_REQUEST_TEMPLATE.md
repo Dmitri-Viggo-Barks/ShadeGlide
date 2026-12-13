@@ -1,4 +1,4 @@
-# Feature / Fix / Change
+# `<scope>`: Feature / Fix / Change
 
 <!-- If referencing an issue, remove if not -->
 ### Issue: Issue Reference
@@ -10,18 +10,15 @@ Content <br/>
 Content <br/>
 
 ## Affected Areas
-<!-- Check all areas that has been affected. [X] for affected -->
-- [ ] Firmware
-- [ ] Electronics
-- [ ] Mechanical
-- [ ] Documentation
-- [ ] Tools / Repository Configuration
+<!-- list all <sub-scopes> that are modified, see CONTRIBUTING.md for more info regarding <sub-scopes> -->
+- `<sub-scope>`
+- `<sub-scope>`
 
-<!-- Add "Effect on Affected Area n" for each affected area -->
-### Effect on `Affected Area X`
+<!-- Add this section for each affected <sub-scope> -->
+### Effect on `<sub-scope>`
 Content <br/>
 
-#### <i>Validation on `Affected Area X`</i>
+### Validations
 Content <br/>
 <br/>
 
