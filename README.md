@@ -1,30 +1,35 @@
-<a id="readme-top"></a>
-
-
-<div align="center">
-
-[![Contributors][contributors-shield]][contributors-url] &emsp; [![License][license-shield]][license-url]
-
-</div>
-
-
-<!-- PROJECT LOGO -->
-<br/>
 <div align="center">
   <a href="https://github.com/Dmitri-Viggo-Barks/ShadeGlide">
     <img src="docs/assets/project-readme-assets/logo.png" alt="Logo" width="200" height="200">
+    <a id="readme-top"></a>
   </a>
+</div>
 
-  <h3 align="center">ShadeGlide</h3>
+<div align=center>
+  <h3><big>ShadeGlide</big></h3>
 
   <p align="center">
-    <i> App-controlled Curtain Bot </i>
-    <br/>
-    <br />
-    <a href="https://github.com/Dmitri-Viggo-Barks/ShadeGlide"><strong>Explore the repository »</strong></a>
-    <br />
+    <i> MobileApp-controlled Curtain Bot </i>
+</div>
+
+<div align="center">
+
+![Software License][Software-License-Badge] &ensp; ![Hardware License][Hardware-License-Badge]
+
+
+</div>
+
+<div>
     <!-- <a href="https://github.com/Dmitri-Viggo-Barks/ShadeGlide/tree/main/docs/demo.mp4">View Project Demo</a> -->
   </p>
+</div>
+
+<div align=center>
+
+| DEVELOPERS' NOTE |
+| :----------: |
+| <strong> ShadeGlide is still in development, this project does not have a release yet </strong> |
+
 </div>
 
 ---
@@ -251,7 +256,7 @@ ShadeGlide is licensed under two licenses. Below shows each license's scope.
 
 | License            | Scope                                    |
 | :----------------: | :--------------------------------------- |
-| Apache License 2.0 | Covers all ShadeGlide software, including firmware |
+| Apache 2.0 | Covers all ShadeGlide software, including firmware |
 | CERN-OHL-P-2.0     | Covers all ShadeGlide hardware design files |
 
 
@@ -296,25 +301,9 @@ The sources below are acknowledged to be useful for the development of the proje
 
 
 <!-- LINKS & IMAGES -->
-[contributors-shield]: https://img.shields.io/github/contributors/Dmitri-Viggo-Barks/ShadeGlide.svg?style=for-the-badge
-[contributors-url]: https://github.com/Dmitri-Viggo-Barks/ShadeGlide/graphs/contributors
 [license-shield]: https://img.shields.io/github/license/Dmitri-Viggo-Barks/ShadeGlide.svg?style=for-the-badge
-[license-url]: https://github.com/Dmitri-Viggo-Barks/ShadeGlide/blob/master/LICENSE.txt
-
-
-[3d--printing-topic-Badge]: https://img.shields.io/badge/-3d--printing-green?style=flat
-[bare--metal-programming-topic-Badge]: https://img.shields.io/badge/-bare%20metal%20programming-green?style=flat
-[bluetooth-low-energy-topic-Badge]: https://img.shields.io/badge/-bluetooth%20low%20energy-green?style=flat
-[curtain-bot-topic-Badge]: https://img.shields.io/badge/-curtain%20bot-green?style=flat
-[electronics-topic-Badge]: https://img.shields.io/badge/-electronics-green?style=flat
-[embedded-systems-topic-Badge]: https://img.shields.io/badge/-embedded%20systems-green?style=flat
-[esp--idf-framework-topic-Badge]: https://img.shields.io/badge/-esp--idf%20framework-green?style=flat
-[esp32--c3-topic-Badge]: https://img.shields.io/badge/-esp32--c3-green?style=flat
-[esp32--c3-super-mini-topic-Badge]: https://img.shields.io/badge/-esp32--c3%20super%20mini-green?style=flat
-[firmware-development-topic-Badge]: https://img.shields.io/badge/-firmware%20development-green?style=flat
-[hardware-topic-Badge]: https://img.shields.io/badge/-hardware-green?style=flat
-[microcontroller-programming-topic-Badge]: https://img.shields.io/badge/-microcontroller%20programming-green?style=flat
-[wireless-communication-topic-Badge]: https://img.shields.io/badge/-wireless%20communication-green?style=flat
+[Software-License-Badge]: https://img.shields.io/badge/Software%20License-Apache%202.0-blue?style=for-the-badge
+[Hardware-License-Badge]: https://img.shields.io/badge/Hardware%20License-CERN--OHL--P--2.0-yellow?style=for-the-badge
 
 
 [KiCad-Badge]: https://img.shields.io/badge/kicad-%23314CB0.svg?style=for-the-badge&logo=kicad&logoColor=white
