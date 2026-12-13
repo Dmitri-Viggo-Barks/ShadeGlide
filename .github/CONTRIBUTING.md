@@ -7,7 +7,7 @@ Thank you for taking the time to contribute to the project! To maintain project 
 
 | <strong>Code of Conduct</strong>|
 | :---:|
-| Please be respectful, constructive, and collaborative in all issues, Pull Requests, and discussions. Refer to the repository's [`CONTRIBUTING`](/.github/CONTRIBUTING.md) document in [`/.github/CONTRIBUTING.md`](/.github/CONTRIBUTING.md) for more information |
+| Please be respectful, constructive, and collaborative in all issues, Pull Requests, and discussions. Refer to the repository's [`CODE OF CONDUCT`](/.github/CONTRIBUTING.md) document in [`/.github/CODE_OF_CONDUCT.md`](/.github/CODE_OF_CONDUCT.md) for more information |
 
 </div>
 <br/>
@@ -392,13 +392,13 @@ Each journal entry file name must follow the format: <br/>
 `043-replaced-glizzy-gobbler-module.md` <br/>
 `175-beginning-of-mechanical-design.md` <br/>
 
-A template for development journals can be found in `../docs/journals/`: [`JOURNAL_TEMPLATE.md`](../docs/journals/JOURNAL_TEMPLATE.md).
+A template for development journals, [`JOURNAL_TEMPLATE.d`](/docs/journals/JOURNAL_TEMPLATE.md), can be found in [`docs/journals/`](/docs/journals/JOURNAL_TEMPLATE.md).
 
 <div align="center">
 
 | Note |
 | :---: |
-| Documentation does not only come in Journals. Dedicated files for documenting specific changes or additions are encouraged, provided they are focused on only a specific case and are contained in their dedicated domain directory in [`/docs/`](/docs/) (contained in the root `docs/` or a made dedicated directory) |
+| Documentation does not only come in Journals. Dedicated files for documenting specific changes or additions are encouraged, provided they are focused on only a specific case and are contained in their dedicated domain directory in [`/docs/`](/docs/), found in the root directory |
 
 </div>
 <br/>
@@ -434,7 +434,7 @@ Below enumerates what a contributor has to do before opening a pull request for 
 - Ensure that the pull request targets the appropriate base branch.
 
 ### Pull Request Description
-Each pull request must clearly explain listed below. A template of a pull request can be found in `../.github/PULL_REQUEST_TEMPLATE.md`: [`PULL_REQUEST_TEMPLATE.md`](../.github/PULL_REQUEST_TEMPLATE.md).
+Each pull request must clearly explain listed below. A template of a pull request, [`PULL_REQUEST_TEMPLATE.md`](/.github/PULL_REQUEST_TEMPLATE.md), can be found in [`/.github/PULL_REQUEST_TEMPLATE.md`](/.github/PULL_REQUEST_TEMPLATE.md).
 
 - <strong>Summary</strong>: What was changed?
 - <strong>Motivation</strong>: Why was the change necessary?
@@ -457,4 +457,4 @@ Reviewers should consider correctness, compatibility, maintainability, documenta
 <br/> <br/>
 ---
 
-### END OF DOCUMENT
+#### END OF DOCUMENT
