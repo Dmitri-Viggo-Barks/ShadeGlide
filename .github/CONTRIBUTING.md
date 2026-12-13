@@ -10,79 +10,7 @@ Thank you for taking the time to contribute to the project! To maintain project 
 | Please be respectful, constructive, and collaborative in all issues, Pull Requests, and discussions. Refer to the repository's [`CODE OF CONDUCT`](/.github/CONTRIBUTING.md) document in [`/.github/CODE_OF_CONDUCT.md`](/.github/CODE_OF_CONDUCT.md) for more information |
 
 </div>
-<br/>
 
-
-<!-- TABLE OF CONTENTS -->
-<details>
-  <summary><strong>Table of Contents</strong></summary>
-  <ol>
-    <li><a href="#contribution-guidelines">Contribution Guidelines</a></li>
-    <ol>
-      <li><a href="#general-guidelines">General Guidelines</a></li>
-      <li><a href="#types-of-contributions">Types of Contributions</a></li>
-      <li><a href="#third-party-materials">Third-Party Materials</a></li>
-    </ol>
-    <li><a href="#firmware-development-guidelines">Firmware Development Guidelines</a></li>
-    <ol>
-      <li><a href="#coding-conventions">Coding Conventions</a></li>
-      <li><a href="#hardware-interface-changes">Hardware Interface Changes</a></li>
-      <li><a href="#build-requirements">Build Requirements</a></li>
-    </ol>
-    <li><a href="#hardware-development-guidelines">Hardware Development Guidelines</a></li>
-    <ol>
-      <li><a href="#electronics">Electronics</a></li>
-      <li><a href="#mechanical-design">Mechanical Design</a></li>
-      <li><a href="#hardware-validation">Hardware Validation</a></li>
-    </ol>
-    <li><a href="#development-setup">Development Setup</a>
-    <ol>
-      <li><a href="#project-required-tools">Project Required Tools</a></li>
-      <li><a href="#scope-related-required-tools">Scope-Related Required Tools</a></li>
-      <ol>
-          <li><a href="#firmware-tools">Firmware Tools</a></li>
-          <li><a href="#electronics-tools">Electronics Tools</a></li>
-          <li><a href="#mechanical-tools">Mechanical Tools</a></li>
-      </ol>
-    </ol></li>
-    <li><a href="#branch-naming-convention">Branch Naming Convention</a></li>
-    <ol>
-        <li><a href="#examples-of-branch-names">Examples of Branch Names</a></li>
-    </ol>
-    <li><a href="#commit-message-convention">Commit Message Convention</a></li>
-    <ol>
-        <li><a href="#examples-of-commit-messages">Examples of Commit Messages</a></li>
-    </ol>
-    <li><a href="#type-and-scope"><code>type</code> and <code>scope</code></a>
-      <ol>
-        <li><a href="#type"><code>type</code></a></li>
-        <li><a href="#scope"><code>scope</code></a></li>
-      </ol></li>
-    <li><a href="#testing-and-validation">Testing and Validation</a></li>
-    <ol>
-      <li><a href="#firmware">Firmware</a></li>
-      <li><a href="#electronics">Electronics</a></li>
-      <li><a href="#mechanical-components">Mechanical Components</a></li>
-      <li><a href="#documentation-and-tools">Documentation and Tools</a></li>
-      <li><a href="#reporting-results">Reporting Results</a></li>
-    </ol>
-    <li><a href="#documentation-requirements">Documentation Requirements</a></li>
-    <ol>
-      <li><a href="#journals">Journals</a></li>
-      <li><a href="#examples-of-journal-names">Examples of Journal Names</a></li>
-    </ol>
-    <li><a href="#issue-reporting">Issue Reporting</a></li>
-    <ol>
-      <li><a href="#bug-reports">Bug Reports</a></li>
-    </ol>
-    <li><a href="#pull-request-process">Pull Request Process</a></li>
-    <ol>
-      <li><a href="#before-opening-a-pull-request">Before Opening a Pull Request</a></li>
-      <li><a href="#pull-request-description">Pull Request Description</a></li>
-      <li><a href="#review-and-merging">Review and Merging</a></li>
-    </ol>
-  </ol>
-</details>
 
 ---
 <br/>
@@ -105,7 +33,7 @@ Contributions should be focused, documented, and consistent with the project's e
 ### Types of Contributions
 As this project has an embedded systems nature that includes fields outside of software, different types of contributions can be done. Contributions may include:
 
-- Firmware features, bug fixes, and refactoring.
+- Software features, bug fixes, and refactoring.
 - Electronic schematics and component documentation.
 - Mechanical models, mounting designs, and enclosure improvements.
 - Development utilities, scripts, and build configuration.
@@ -123,15 +51,16 @@ Contribution incorporating external code, libraries, CAD models, schematic symbo
 <br/>
 
 
-## Firmware Development Guidelines
-Firmware contributions must follow the project's established architecture, coding conventions, as well as hardware configuration. Each are detailed below.
+## Software Development Guidelines
+Software contributions must follow the project's established architecture, coding conventions, as well as hardware configuration. Each are detailed below.
 
 ### Coding Conventions
-- Use C language features and conventions consistent with the existing firmware for the product.
-- C++ or other languages can be used, but only restricted for testing and validation if higher-level or other languages are required or preferred.
+- Use C language features and conventions consistent with the existing firmware for the Rail Bot.
+- Use Dart language features and conventions consistent with the existing software for the Mobile Application.
+- Other languages can be used, but only restricted for testing and validation if higher-level or other languages are required or preferred.
 - Follow the project's established code formatting rules.
 - Use descriptive names for variables, functions, macros, and types.
-- Prefer fixed-width integer types from `<stdint.h>` when the required integer width matters.
+- Prefer fixed-width integer types when the required integer width matters.
 - Use appropriate constants and named definitions for hardware-related values instead of unexplained numeric literals. Refer to the Reference Manual.
 - Keep functions focused on clearly defined responsibilities.
 - Check return values and handle errors from hardware interfaces and system APIs where appropriate.
@@ -147,9 +76,9 @@ When modifying GPIO assignments, sensor interfaces, motor control, or communicat
 - Ensure that motor-control changes do not unintentionally activate the motor during initialization or error recovery.
 
 ### Build Requirements
-Firmware changes should compile successfully using the documented ESP-IDF environment (see <i><a href="#firmware-tools">Firmware Tools</i></a> for more info) and target configuration. Include any new dependencies, configuration changes, or build instructions in the relevant project documentation. <br/>
+Software changes should compile successfully using their development frameworks and target configuration. ESP-IDF for the Rail Bot, Flutter for the Mobile Application. Include any new dependencies, configuration changes, or build instructions in the relevant project documentation. <br/>
 <br/>
-<strong>Do not claim that firmware has been tested on physical hardware unless the test was actually performed. Explicitly state that the firmware is untested on physical hardware if not yet. </strong> <br/>
+<strong>Do not claim that code has been tested on physical hardware or actual operation unless tests were performed. Explicitly state that the code is untested if not yet. </strong> <br/>
 <br/>
 
 
@@ -167,7 +96,7 @@ When modifying schematics, wiring, or component selections:
 
 <strong> Do not assume that two components are interchangeable solely because they serve the same general purpose. </strong> <br/>
 
-### Mechanical Design
+### Fabrications
 When modifying mechanical components:
 - Identify the affected parts and assemblies.
 - Document relevant dimensions, mounting interfaces, and clearances.
@@ -203,29 +132,54 @@ Before contributing, ensure that the development environment is configured for t
 ### Project Required Tools
 Below are the tools required to be used to contribute to the project regardless of scope or aspect of the contribution.
 
+<div align=center>
 
 | Tool    | Purpose |
 | :-----: | :------------: |
 | Git     | Project's version control and branch management |
+
+</div>
 <br/>
 
 ### Scope-Related Required Tools
 Shown below are the tools required for each scope of the project; tools for `firmware`, `electronics`, and `mechanical`.
 
-#### `firmware` Tools
+#### Rail Bot `firmware` Tools
+
+<div align=center>
+
 | Tool    | Purpose |
-| :-----: | :------------: |
-| ESP-IDF (Official Espressif Systems IDE)/ <br/>Visual Studio Code + ESP-IDF Extension     | Microcontroller firmware developments and compilation <br/> environment for ESP32 Microcontroller Units |
-| Python (ESP-IDF Compatible) | Running ESP-IDF utilities and supporting <br/>scripts for development files and programs |
+| :-----: | :------------ |
+| ESP-IDF (Official Espressif Systems IDE) / Visual Studio Code + ESP-IDF Extension     | Rail Bot firmware development and compilation environment for ESP32 Microcontroller Units |
+| Python (ESP-IDF Compatible) | Running ESP-IDF utilities and supporting scripts for development files and programs |
+
+</div>
+<br/>
+
+#### Mobile Application `software` Tools
+
+<div align=center>
+
+| Tool    | Purpose |
+| :-----: | :------------ |
+| Flutter | Mobile Application software development and compilation environment |
+| Gradle  | Running Flutter utilities and supporting scripts for development files and programs |
+
+</div>
 <br/>
 
 #### `electronics` Tools
+
+<div align=center>
+
 | Tool    | Purpose |
 | :-----: | :------------: |
 | KiCad (10.<i>x</i>.<i>y</i> or versions <br/> compatible with projects' files) | Preferred program for electronics schematics <br/>and component symbol editing |
+
+</div>
 <br/>
 
-#### `mechanical` Tools
+#### `fabrication` Tools
 &emsp;<strong><i>TO BE DETERMINED</i></strong><br/>
 <br/>
 
@@ -245,14 +199,14 @@ Detailed below are the instructions to create a dedicated personal or separate d
 To protect `main` branch, create a separate branch for each task or group of related changes before merging into `main`.
 
 The format for naming branches: <br/>
-&emsp;`<type>/<scope>-<short description>` <br/>
-<i> See <a href="#type-and-scope"><code>type</code> and <code>scope</code></a> for more information. </i>
+&emsp;`<type>/<scope>--<sub-scope>--<short description>` <br/>
+<i> See <a href="#type-and-scope"><code>type</code> and <code>scope</code></a> for more information about `<type>` and `<scope>`. </i>
 
 ### Examples of Branch Names
-`feat/firmware-motor-control` <br/>
-`fix/mechanical-layer-reallocation` <br/>
-`refactor/documentation-directory-reorganization` <br/>
-`docs/electronics-schematic-symbols-info` <br/>
+`feat/rail-bot--firmware--motor-control` <br/>
+`fix/mob-app--ui--layer-reorganizing` <br/>
+`refactor/repo--documentation--directory-reorganization` <br/>
+`docs/rail-bot--electronics--schematic-symbols-info` <br/>
 
 
 Although development journals can be included in the developing branch, it is preferred to have its dedicated branch. See <i><a href="#documentation-requirements">Documentation Requirements</a></i> for more information.<br/>
@@ -262,16 +216,17 @@ Although development journals can be included in the developing branch, it is pr
 To easily identify and isolate related changes, the format for creating the commit message follows the <strong>Conventional Commits</strong> format.
 
 The format for creating a commit message: <br/>
-&emsp;`<type>(<scope>): <brief description>` <br/>
-<i> See <a href="#type-and-scope"><code>type</code> and <code>scope</code></a> for more information. </i>
+&emsp;`<type>(<scope>, <sub-scope>): <brief description>` <br/>
+The `<sub-scope>` can be omitted if not applicable to changes. <br/>
+<i> See <a href="#type-and-scope"><code>type</code> and <code>scope</code></a> for more information about `<type>` and `<scope>`. </i>
 
 Commit messages must be brief and in the present tense.
 
 ### Examples of Commit Messages
-`test(tools): verify compatibility with electronic components` <br/>
+`test(rail-bot, tools): verify simulation compatibility with electronic components` <br/>
 `chore(repo): update .gitignore rules` <br/>
-`build(mechanical): update sensor mount enclosure for tolerance` <br/>
-`ci(firmware): cache ESP-IDF tools for esp32c3 builds` <br/>
+`build(mob-app, ble): update opcode transmission` <br/>
+`ci(mob-app): add new step in mobile app CI workflow` <br/>
 <br/>
 
 ## `<type>` and `<scope>`
@@ -280,29 +235,61 @@ The previous two sections (<i><a href="#branch-naming-convention">Branch Naming 
 ### `<type>`
 This refers to the <strong>Type</strong> of changes done in the branch or commit. <br/>
 
+<div align=center>
+
 | Type             | Purpose |
-| :---:            | :---: |
+| :---:            | :---- |
 | `feat`           | Introduce a system feature or physical capability |
 | `fix` / `hotfix` | Correct a defect or error. Use `hotfix` for defects or errors worth immediate work |
 | `test`           | Add or modify tests |
-| `refactor`       | Restructure or improve files without intentionally <br/>altering intended functionality |
-| `build`          | Update project configurations, firmware <br/> dependencies, or manufacturing settings |
+| `refactor`       | Restructure or improve files without intentionally altering intended functionality |
+| `build`          | Update project configurations, source code dependencies, or manufacturing settings |
 | `ci`             | Change continuous integration workflows |
 | `docs`           | Change certain documentation |
-| `chore`          | General repository maintenance |
+| `chore`          | General project maintenance |
+
+</div>
 <br/>
 
 ### `<scope>`
-This refers to the <strong>Scope</strong> of the changes done in the branch or commit. <br/>
+This refers to the <strong>Scope</strong> of the changes done in the branch or commit. ShadeGlide uses a `<scope>` + `<sub-scope>` convention.
 
-| Scope           | Coverage |
-| :---:           | :---: |
+<div align=center>
+
+| Scope      | Coverage                      |
+| :--------: | :---------------------------- |
+| `rail-bot` | ShadeGlide Rail Bot           |
+| `mob-app`  | ShadeGlide Mobile Application |
+| `repo`     | ShadeGlide Project Repository |
+
+</div>
+
+#### Rail Bot `<sub-scope>`
+<div align=center>
+
+| Sub-Scope       | Coverage |
+| :---:           | :---- |
 | `firmware`      | Embedded software for the programmable electronic components |
 | `electronics`   | Schematics, electrical components, and physical electrical wiring |
-| `mechanical`    | CAD models, 3D-print parts, and mechanical assemblies |
+| `fabrication`    | CAD models, 3D-print parts, and fabricated assemblies |
 | `documentation` | Journals, guides, and general documentation |
 | `tools`         | Development utilities and supporting scripts |
-| `repo`          | Repository configuration and maintenance | 
+
+</div>
+
+#### Mobile Application `<sub-scope>`
+<div align=center>
+
+| Sub-Scope     | Coverage |
+| :-----------: | :---- |
+| `ble`         | Bluetooth Low Energy communication implementations |
+| `permissions` | Mobile Application permission configurations |
+| `ui`          | User Interface of the Mobile Application |
+| `command`     | Control commands to the Rail Bot |
+| `tools`       | Development utilities and supporting scripts |
+
+</div>
+
 <br/>
 
 <br/>
@@ -313,17 +300,17 @@ Contributors are responsible for validating their changes to a reasonable extent
 <br/>
 Validation requirements depend on the affected subsystem and the nature of the modification. <br/>
 
-### Firmware
+### Software Testing & Validation
 Where applicable:
-- Build the firmware using the documented target configuration.
+- Build the source code using the documented target configuration.
 - Resolve compilation errors introduced by the changes.
 - Run relevant automated tests.
 - Check error handling and boundary conditions.
-- Verify compatibility with affected hardware interfaces.
+- Verify compatibility with affected hardware or network interfaces.
 - Perform physical hardware tests when necessary and when the hardware is available.
 <br/>
 
-### Electronics
+### Electronics Testing & Validation
 Where applicable:
 - Check schematic connectivity and component pin assignments.
 - Verify electrical specifications and power requirements.
@@ -331,7 +318,7 @@ Where applicable:
 - Document any electrical assumptions that have not been verified.
 <br/>
 
-### Mechanical Components
+### Fabrications Testing & Validation
 Where applicable:
 - Verify dimensions, mounting interfaces, and assembly clearances.
 - Inspect for interference with adjacent components.
@@ -366,8 +353,8 @@ Do not report a test as passed unless it was actually performed.
 Documentation should accurately reflect the current implementation and design decisions. Update the relevant documentation when a contribution changes:<br/>
 - Hardware pin assignments or electrical connections. 
 - Component selections, specifications, or power requirements.
-- Firmware architecture, interfaces, or operating behavior.
-- Mechanical dimensions, mounting arrangements, or assembly procedures.
+- Software architecture, interfaces, or operating behavior.
+- Fabrication dimensions, mounting arrangements, or assembly procedures.
 - Development setup, dependencies, or build instructions.
 - Testing procedures, validation results, or known limitations.
 
@@ -390,7 +377,7 @@ Each journal entry file name must follow the format: <br/>
 ### Examples of Journal Names
 `009-updated-electronics-overview-schematic.md` <br/>
 `043-replaced-glizzy-gobbler-module.md` <br/>
-`175-beginning-of-mechanical-design.md` <br/>
+`175-beginning-of-fabrication-design.md` <br/>
 
 A template for development journals, [`JOURNAL_TEMPLATE.d`](/docs/journals/JOURNAL_TEMPLATE.md), can be found in [`docs/journals/`](/docs/journals/JOURNAL_TEMPLATE.md).
 
@@ -448,7 +435,7 @@ Each pull request must clearly explain listed below. A template of a pull reques
 ### Review and Merging
 Pull requests must be reviewed before merging. <br/>
 <br/>
-For a solo-developed project, the author should perform a thorough self-review. When additional contributors are available, obtain an independent review from another contributor before merging. <br/>
+For a solo-developed project, the author should perform a thorough self-review. When additional contributors that contribute to the same scope are available, obtain an independent review from another contributor that contributes to the same scope before merging. <br/>
 <br/>
 Reviewers should consider correctness, compatibility, maintainability, documentation, and the results of relevant validation checks. Address significant review feedback before merging. If changes are requested, update the pull request and repeat any validation affected by those changes.<br/>
 <br/>
