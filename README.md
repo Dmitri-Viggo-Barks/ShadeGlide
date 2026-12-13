@@ -192,13 +192,13 @@ timeline
 ## Getting Started In Development
 
 ### Clone The Repository
-Create a directory for the local copy of the repository on your PC then open a Command Line Interface (Terminal / Powershell / etc.) pointing to that directory. Run the command below to clone the repository:
+Run the command below on your project directory Command Line Interface to clone the repository:
 
 ```bash
   git clone https://github.com/Dmitri-Viggo-Barks/ShadeGlide.git
 ```
 ### Development Scope
-The project uses frameworks and environments for developing firmware, high-level hardware systems design, and 3D-printing fabrication. Before contributing to the project, read and refer to the project's contributing guidelines in `../.github/`: [`CONTRIBUTING.md`](../.github/CONTRIBUTING.md), it details the specific conventions and practices for developing the project. <br/>
+The project uses frameworks and environments for developing firmware, high-level hardware systems design, 3D-printing fabrication, and Mobile Application development. Before contributing to the project, read and refer to the project's contributing guidelines in the [`CONTRIBUTING`](.github/CONTRIBUTING.md) document in [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md), it details the specific conventions and practices for developing the project. <br/>
 <br/>
 Depending on where the contribution scope is, the following are an enumeration of what is recommended to have to begin contributing:
 
@@ -221,7 +221,7 @@ The project's final products have a fabricated 3D-printed body. The programs use
 
 
 ## Contributing To The Project
-Before contributing to the project, read and refer to the project's contributing guidelines in `../.github/`: [`CONTRIBUTING.md`](../.github/CONTRIBUTING.md). <strong> If the contributor is outside the project's main team, fork the project and begin working there. </strong> Below is a brief process for contributing:
+Before contributing to the project, read and refer to the project's contributing guidelines in the [`CONTRIBUTING`](.github/CONTRIBUTING.md) document in [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md). <strong> If the contributor is outside the project's main team, fork the project and begin working there. </strong> Below is a brief process for contributing:
 
 1. <strong>Create and Work on a New Branch</strong> <br/>
 ```bash
@@ -236,9 +236,9 @@ Before contributing to the project, read and refer to the project's contributing
 ```
 
 
-2. Commit your Changes (follow the project's Commit Conventions in [`CONTRIBUTING.md`](../.github/CONTRIBUTING.md))
+2. Commit your Changes (follow the project's Commit Conventions in [`CONTRIBUTING.md`](.github/CONTRIBUTING.md))
 4. Push to the Branch
-5. Open a Pull Request (follow the project's Pull Request Conventions in [`CONTRIBUTING.md`](../.github/CONTRIBUTING.md))
+5. Open a Pull Request (follow the project's Pull Request Conventions in [`CONTRIBUTING.md`](.github/CONTRIBUTING.md))
 
 ### Contributors:
 <a href="https://github.com/Dmitri-Viggo-Barks/ShadeGlide/graphs/contributors">

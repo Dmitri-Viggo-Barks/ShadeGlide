@@ -7,7 +7,7 @@ Thank you for taking the time to contribute to the project! To maintain project 
 
 | <strong>Code of Conduct</strong>|
 | :---:|
-| Please be respectful, constructive, and collaborative in all issues, Pull Requests, and discussions. <br/> Refer to the repository's [`CODE_OF_CONDUCT.md`](../.github/CODE_OF_CONDUCT.md) in `../.github/` for more information |
+| Please be respectful, constructive, and collaborative in all issues, Pull Requests, and discussions. Refer to the repository's [`CONTRIBUTING`](/.github/CONTRIBUTING.md) document in [`/.github/CONTRIBUTING.md`](/.github/CONTRIBUTING.md) for more information |
 
 </div>
 <br/>
@@ -398,7 +398,7 @@ A template for development journals can be found in `../docs/journals/`: [`JOURN
 
 | Note |
 | :---: |
-| Documentation does not only come in Journals. Dedicated files for documenting specific changes or additions are encouraged, provided they are focused on only a specific case and are contained in a dedicated directory in [`../docs/`](../docs/) (contained in the root `docs/` or a made dedicated directory) |
+| Documentation does not only come in Journals. Dedicated files for documenting specific changes or additions are encouraged, provided they are focused on only a specific case and are contained in their dedicated domain directory in [`/docs/`](/docs/) (contained in the root `docs/` or a made dedicated directory) |
 
 </div>
 <br/>
