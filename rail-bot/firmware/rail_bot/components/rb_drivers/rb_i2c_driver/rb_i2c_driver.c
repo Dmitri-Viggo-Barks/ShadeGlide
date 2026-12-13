@@ -1,11 +1,15 @@
 #include "rb_esp32c3_gpio_regs.h"
 #include "rb_esp32c3_i2c_regs.h"
+#include "rb_esp32c3_sys_regs.h"
 #include "rb_i2c_driver.h"
 #include "rb_gpio_driver.h"
 
 #include <stdint.h>
 #include <assert.h>
 #include <stdbool.h>
+
+// organize syntax for readability whenn done
+
 
 
 
@@ -55,8 +59,6 @@ static void i2c_configure_gpio_output(uint8_t gpio_num, uint8_t signal_num){
 }
 
 
-
-// organize syntax for readability whenn done
 static void i2c_configure_gpio(uint8_t scl_gpio_num, uint8_t sda_gpio_num){
 	i2c_configure_gpio_mux(scl_gpio_num);
 	i2c_configure_gpio_mux(sda_gpio_num);
@@ -71,7 +73,19 @@ static void i2c_configure_gpio(uint8_t scl_gpio_num, uint8_t sda_gpio_num){
 	i2c_configure_gpio_output(sda_gpio_num, RB_I2C_SDA_SIGNAL);
 }
 
-// static void i2c_configure_clock(void);
+
+
+static void i2c_enable_peripheral(void){
+	RB_SYSTEM_PERIP_CLK_EN0_REG |= RB_SYSTEM_EXT0_CLK_EN_MASK;
+
+	RB_SYSTEM_PERIP_RST_EN0_REG |= RB_SYSTEM_EXT0_RST_MASK;
+	RB_SYSTEM_PERIP_RST_EN0_REG &= ~RB_SYSTEM_EXT0_RST_MASK;
+}
+
+
+static void i2c_configure_clock(void){
+
+}
 
 // static void i2c_configure_mode(void);
 
@@ -159,6 +173,7 @@ rb_i2c_err_t rb_i2c_init(uint8_t scl_gpio_num, uint8_t sda_gpio_num){
 	
 	assert(scl_gpio_num == 3U && sda_gpio_num == 4U);
 
+	i2c_enable_peripheral();
 	i2c_configure_gpio(scl_gpio_num, sda_gpio_num);
 	// i2c_configure_clock();
 	//i2c_configure_mode();
