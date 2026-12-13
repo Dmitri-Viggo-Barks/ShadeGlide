@@ -17,7 +17,7 @@ The development team before the changes is composed of [@Dmitri-Viggo-Barks](htt
 
 Coming with the changes for the controlling product, a new collaborator is onboarded for developing the mobile application. [@jiwooohtmlcool](https://github.com/jiwooohtmlcool) is onboarded to the ShadeGlide project as of the release of this document. He will be responsible for the development of the Mobile Application that would command the Rail Bot and the implementations centering around the mobile application.
 
-[@jiwooohtmlcool](https://github.com/jiwooohtmlcool)'s onboarding was done as a result of the formerly discussed change. He's involvement also increases the relevancy of the project to the practices or expectations of the development done in Home Automation industries, where physical products have interconnecting capabilities with smart devices and software platforms.
+[@jiwooohtmlcool](https://github.com/jiwooohtmlcool)'s onboarding was done as a result of the formerly discussed change. He's involvement also increases the relevancy of the project to the practices and expectations of the development done in Home Automation industries, where physical products have interconnecting capabilities with smart devices and software platforms.
 
 
 ---

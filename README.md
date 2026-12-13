@@ -34,12 +34,12 @@
   <summary>Table of Contents</summary>
   <ol>
     <li><a href="#about-the-project">About The Project</a></li>
-    <li><a href="#usage---how-to-use-the-product">Usage - How To Use The Product</a></li>
+    <li><a href="#how-to-use-the-product">How To Use The Product</a></li>
     <li><a href="#project-milestones">Project Milestones</a></li>
     <li><a href="#getting-started-in-development">Getting Started In Development</a></li>
     <li><a href="#contributing-to-the-project">Contributing To The Project</a></li>
     <li><a href="#projects-license">Project's License</a></li>
-    <li><a href="#projects-handler-contact">Project's Handler Contact</a></li>
+    <li><a href="#projects-team-contacts">Project's Team Contacts</a></li>
     <li><a href="#acknowledgments">Acknowledgments</a></li>
   </ol>
 </details>
@@ -69,27 +69,6 @@ The Rail Bot is controlled by an <strong>ESP32-C3 Super Mini</strong> MCU, with 
 
 <div align="center">
 
-<h3 align="center">Topics in this Project</h3>
-
-<!-- add topics regarding the Mobile Application @jiwooo -->
-
-![3d--printing-topic][3d--printing-topic-Badge]
-![bare--metal-programming-topic][bare--metal-programming-topic-Badge]
-![bluetooth-low-energy-topic][bluetooth-low-energy-topic-Badge]
-![curtain-bot-topic][curtain-bot-topic-Badge]
-![electronics-topic][electronics-topic-Badge]
-![embedded-systems-topic][embedded-systems-topic-Badge]
-![esp--idf-framework-topic][esp--idf-framework-topic-Badge]
-![esp32--c3-topic][esp32--c3-topic-Badge]
-![esp32--c3-super-mini-topic][esp32--c3-super-mini-topic-Badge]
-![firmware-development-topic][firmware-development-topic-Badge]
-![hardware-topic][hardware-topic-Badge]
-![microcontroller-programming-topic][microcontroller-programming-topic-Badge]
-![wireless-communication-topic][wireless-communication-topic-Badge]
-
-<br/><br/>
-
-
 
 <h3 align="center"> <big> Rail Bot </big> <small> built with and in </small> </h3>
 
@@ -108,13 +87,20 @@ The Rail Bot is controlled by an <strong>ESP32-C3 Super Mini</strong> MCU, with 
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<!-- USAGE EXAMPLES -->
-## Usage - How To Use The Product
-Use a <strong>18650 Protected 3.7V 2200mAh Lithium-ion Battery</strong> for both the Rail Bot and Smart Switch. <strong>Inspect the batteries for any damages, using a damaged or faulty battery can cause damage to the components of either product.</strong>  Ensure the batteries of both the Rail Bot and Smart Switch are charged before use.
+## How To Use The Product
+ShaeGlide has two products to setup. Ensure the curtain rail diameter is at most X mm wide. The mobile application is native to Android. The Rail Bot uses a 18650 3.7V Lithium-Ion Battery, a 9900mAh battery is recommended. 
+<br/><br/>
 
-1. Install the Rail Bot on the curtain rail, ensure the wheels clinch on the railing adequately.
-2. Flip the Rail Bot's power switch on.
-3. ...
+### Installing the Rail Bot:
+1. Insert the 18650 3.7V lithium-ion battery in the Rail Bot.
+2. Attach the Rail Bot in the curtain rail, clinch both wheels of the Rail Bot on the curtain rail. The curtain rail should be between the Rail Bot's wheels.
+3. Turn the Rail Bot on by flipping its power switch ON. The status LED will be lit once the Rail Bot is turned on.
+
+### Installing the Mobile App  <!-- finish ts @jiwooo -->
+4. Download the Mobile Application.
+5. ...
+
+
 
 <div align="center">
 
@@ -128,20 +114,31 @@ Use a <strong>18650 Protected 3.7V 2200mAh Lithium-ion Battery</strong> for both
 
 
 
-<!-- ROADMAP -->
 ## Project Milestones
 
 ```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    fontSize: '30px'
+    cScale0: '#257b5e'
+    cScaleLabel0: '#ffffff'
+    cScale1: '#2365d0'
+    cScaleLabel1: '#ffffff'
+    cScale2: '#364253'
+    cScaleLabel2: '#f8fafc'
+---
 timeline
-    title Project Overview Timeline
+    title Project Timeline Overview
     section FINISHED
-        MILESTONE 1 : Determine Rail Bot Electronic Components
+        MILESTONE 1 : Determine Rail Bot Electronic Components : Task 3/3
     section CURRENT
-        MILESTONE 2 : Develop Rail Bot Firmware
+        MILESTONE 2 : Develop Rail Bot Firmware : Task 1/4
+        MILESTONE 3 : Develop Mobile App Software : Task 0/X
     section UPCOMING
-        MILESTONE 3 : Develop Mobile App Firmware
         MILESTONE 4 : Fabricate Rail Bot Body
-        MILESTONE 5 : Deployment-Environment Testing
+        MILESTONE 5 : Deployment Environment Testing
 ```
 
 
@@ -166,9 +163,9 @@ timeline
 
 </details>
 <details>
-<summary><strong>MILESTONE 3: Develop Mobile App Firmware</strong></summary>
+<summary><strong><i>(CURRENT)</i> MILESTONE 3: Develop Mobile App Firmware</strong></summary>
 
-<!-- add general objectives or goals for the mobile app @jiwooo -->
+<!-- add general objectives or goals for the mobile app @jiwooo , not more than 5 items btw -->
 
 </details>
 <details>
@@ -187,7 +184,6 @@ timeline
 
 
 
-<!-- GETTING STARTED -->
 ## Getting Started In Development
 
 ### Clone The Repository
@@ -219,7 +215,6 @@ The project's final products have a fabricated 3D-printed body. The programs use
 
 
 
-<!-- CONTRIBUTING -->
 ## Contributing To The Project
 Before contributing to the project, read and refer to the project's contributing guidelines in `../.github/`: [`CONTRIBUTING.md`](../.github/CONTRIBUTING.md). <strong> If the contributor is outside the project's main team, fork the project and begin working there. </strong> Below is a brief process for contributing:
 
@@ -249,28 +244,40 @@ Before contributing to the project, read and refer to the project's contributing
 
 
 
-<!-- LICENSE -->
-## Project's License
-Distributed under the MIT License. See [`LICENSE`](../LICENSE) for more information.
+## Project's Licenses
+ShadeGlide is licensed under two licenses. Below shows each license's scope.
+
+<div align=center>
+
+| License            | Scope                                    |
+| :----------------: | :--------------------------------------- |
+| Apache License 2.0 | Covers all ShadeGlide software, including firmware |
+| CERN-OHL-P-2.0     | Covers all ShadeGlide hardware design files |
+
+
+
+
+</div>
 
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 
-## Project's Team Contact
-@Dmitri-Viggo-Barks:
-[![Facebook][Facebook-Profile-Badge]][Facebook-Profile-URL] &emsp;[![Instagram][Instagram-Profile-Badge]][Instagram-Profile-URL] <br/>
-&emsp;&emsp;Gmail<strong>: dmitriviggomajorenos.business@gmail.com</strong>
+## Project's Team Contacts
+[@Dmitri-Viggo-Barks](https://github.com/Dmitri-Viggo-Barks): <br/>
+&emsp; Facebook: https://www.facebook.com/dmitriviggobarks <br/>
+&emsp; Instagram: https://www.instagram.com/dmitri.brks/ <br/>
+&emsp; Gmail: dmitriviggomajorenos.business@gmail.com <br/>
 
-@jiwooohtmlcool: <!-- add badges and gmail contact info  @jiwooo-->
-
+[@jiwooohtmlcool](https://github.com/jiwooohtmlcool): <br/>
+<!-- place ur contacts here if u want @jiwooo -->
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 
 <!-- ACKNOWLEDGMENTS -->
 ## Acknowledgments
-The following sources are acknowledged to be useful for the development of the project. Some are references as well as implemented to the project's development.
+The sources below are acknowledged to be useful for the development of the project. Some are references and implemented to the project's development.
 
 * [ESP32-C3 Super Mini KiCad Symbol](https://gitlab.warpzone.ms/infrastruktur/speaker-switcher/-/blob/a1d6ea9e9f12e4f386fc843185724b4619c5ae06/hardware/KiCad_ESP32-C3-SuperMini/ESP32-C3-SuperMini.kicad_sym) from [GitLab repository "Speaker Switcher"](https://gitlab.warpzone.ms/infrastruktur/speaker-switcher)
 * [README.md template](https://github.com/othneildrew/Best-README-Template/blob/fc444eb7b04b2e4863f6080b1507a219e95103fa/BLANK_README.md) from [GitHub repository "Best-README-Template"](https://github.com/othneildrew/Best-README-Template)
@@ -284,7 +291,7 @@ The following sources are acknowledged to be useful for the development of the p
 
 ---
 
-## END OF DOCUMENT
+#### END OF DOCUMENT
 
 
 
