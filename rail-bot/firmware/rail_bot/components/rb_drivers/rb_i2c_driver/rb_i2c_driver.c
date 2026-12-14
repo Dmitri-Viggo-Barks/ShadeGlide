@@ -21,12 +21,12 @@ static inline bool is_valid_gpio_pin(uint8_t gpio_num){
 static void i2c_configure_gpio_mux(uint8_t gpio_num){
 	uint32_t reg = RB_IO_MUX_GPIOn_REG(gpio_num);
 
-	reg &= ~(RB_IO_MUX_GPIO_MCU_SEL_MASK |
-			RB_IO_MUX_GPIO_FUN_WPU_MASK |
-			RB_IO_MUX_GPIO_FUN_WPD_MASK);
+	reg &= ~(RB_IO_MUX_GPIO_MCU_SEL_MASK
+			| RB_IO_MUX_GPIO_FUN_WPU_MASK
+			| RB_IO_MUX_GPIO_FUN_WPD_MASK);
 
-	reg |= (1U << RB_IO_MUX_GPIO_MCU_SEL_FIELDPOS |
-			RB_IO_MUX_GPIO_FUN_IE_MASK);
+	reg |= (1U << RB_IO_MUX_GPIO_MCU_SEL_FIELDPOS
+			| RB_IO_MUX_GPIO_FUN_IE_MASK);
 
 	RB_IO_MUX_GPIOn_REG(gpio_num) = reg;
 }
@@ -36,11 +36,11 @@ static void i2c_configure_gpio_input(uint8_t gpio_num, uint8_t signal_num){
 	
 	uint32_t reg = RB_GPIO_FUNCn_IN_SEL_CFG_REG(signal_num);
 
-	reg &= ~(RB_GPIO_FUNC_IN_SEL_MASK |
-			RB_GPIO_SIG_IN_SEL_MASK);
+	reg &= ~(RB_GPIO_FUNC_IN_SEL_MASK
+			| RB_GPIO_SIG_IN_SEL_MASK);
 	
-	reg |= (((uint32_t)gpio_num << RB_GPIO_FUNC_IN_SEL_FIELDPOS) | 
-			(1U << RB_GPIO_SIG_IN_SEL_FIELDPOS)); 
+	reg |= (((uint32_t)gpio_num << RB_GPIO_FUNC_IN_SEL_FIELDPOS)
+			| (1U << RB_GPIO_SIG_IN_SEL_FIELDPOS)); 
 
 	RB_GPIO_FUNCn_IN_SEL_CFG_REG(signal_num) = reg;
 }
@@ -50,8 +50,8 @@ static void i2c_configure_gpio_output(uint8_t gpio_num, uint8_t signal_num){
 
 	uint32_t reg = RB_GPIO_FUNCn_OUT_SEL_CFG_REG(gpio_num);
 
-	reg &= ~(RB_GPIO_FUNC_OUT_SEL_MASK |
-			RB_GPIO_FUNC_OEN_SEL_MASK);
+	reg &= ~(RB_GPIO_FUNC_OUT_SEL_MASK
+			| RB_GPIO_FUNC_OEN_SEL_MASK);
 
 	reg |= ((uint32_t)signal_num << RB_GPIO_FUNC_OUT_SEL_FIELDPOS);
 
@@ -84,7 +84,23 @@ static void i2c_enable_peripheral(void){
 
 
 static void i2c_configure_clock(void){
+	uint32_t reg = RB_I2C_CLK_CONF_REG;
 
+	reg &= ~(RB_I2C_SCLK_ACTIVE_MASK
+			| RB_I2C_SCLK_SEL_MASK
+			| RB_I2C_SCLK_DIV_NUM_MASK
+			| RB_I2C_SCLK_DIV_A_MASK
+			| RB_I2C_SCLK_DIV_B_MASK);
+	
+	reg |= ((RB_I2C_SCLK_DIV_NUM_CONFIGVAL << RB_I2C_SCLK_DIV_NUM_FIELDPOS)
+			| (RB_I2C_SCLK_DIV_A_CONFIGVAL << RB_I2C_SCLK_DIV_A_FIELDPOS)
+			| (RB_I2C_SCLK_DIV_B_CONFIGVAL << RB_I2C_SCLK_DIV_B_FIELDPOS)
+			| (RB_I2C_SCLK_SEL_CONFIGVAL_XTAL << RB_I2C_SCLK_SEL_FIELDPOS
+			| RB_I2C_SCLK_ACTIVE_MASK));
+	
+	RB_I2C_CLK_CONF_REG = reg;
+
+	RB_I2C_CTR_REG |= RB_I2C_CLK_EN_MASK;
 }
 
 // static void i2c_configure_mode(void);
@@ -175,7 +191,7 @@ rb_i2c_err_t rb_i2c_init(uint8_t scl_gpio_num, uint8_t sda_gpio_num){
 
 	i2c_enable_peripheral();
 	i2c_configure_gpio(scl_gpio_num, sda_gpio_num);
-	// i2c_configure_clock();
+	i2c_configure_clock();
 	//i2c_configure_mode();
 	// i2c_configure_timing();
 	// i2c_configure_filter();
