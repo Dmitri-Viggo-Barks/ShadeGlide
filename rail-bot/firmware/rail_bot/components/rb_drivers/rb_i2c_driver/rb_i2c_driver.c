@@ -103,7 +103,15 @@ static void i2c_configure_clock(void){
 	RB_I2C_CTR_REG |= RB_I2C_CLK_EN_MASK;
 }
 
-// static void i2c_configure_mode(void);
+static void i2c_configure_mode(void){
+	uint32_t reg = RB_I2C_CTR_REG;
+
+	reg |= RB_I2C_MS_MODE_MASK;
+
+	RB_I2C_CTR_REG = reg;
+
+	RB_I2C_CTR_REG |= RB_I2C_CONF_UPGATE_MASK;
+}
 
 // static void i2c_configure_timing(void);
 
@@ -192,7 +200,7 @@ rb_i2c_err_t rb_i2c_init(uint8_t scl_gpio_num, uint8_t sda_gpio_num){
 	i2c_enable_peripheral();
 	i2c_configure_gpio(scl_gpio_num, sda_gpio_num);
 	i2c_configure_clock();
-	//i2c_configure_mode();
+	i2c_configure_mode();
 	// i2c_configure_timing();
 	// i2c_configure_filter();
 	// i2c_reset_fifo();
