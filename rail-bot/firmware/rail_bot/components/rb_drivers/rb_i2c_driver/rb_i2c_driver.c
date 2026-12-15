@@ -83,8 +83,15 @@ static void i2c_enable_peripheral(void){
 }
 
 
-static void i2c_configure_clock(void){
-	uint32_t reg = RB_I2C_CLK_CONF_REG;
+static void i2c_configure_clock(rb_i2c_scl_freq_t scl_freq_hz){
+	uint32_t reg = RB_I2C_CLK_CONF_REG, div_num;
+
+	// default to 100kHz
+	div_num = RB_I2C_SCLK_DIV_NUM_100KHZCONFIGVAL;
+
+	if (scl_freq_hz == RB_I2C_SCL_FREQ_400KHZ)
+		div_num = RB_I2C_SCLK_DIV_NUM_400KHZCONFIGVAL;
+
 
 	reg &= ~(RB_I2C_SCLK_ACTIVE_MASK
 			| RB_I2C_SCLK_SEL_MASK
@@ -92,10 +99,10 @@ static void i2c_configure_clock(void){
 			| RB_I2C_SCLK_DIV_A_MASK
 			| RB_I2C_SCLK_DIV_B_MASK);
 	
-	reg |= ((RB_I2C_SCLK_DIV_NUM_CONFIGVAL << RB_I2C_SCLK_DIV_NUM_FIELDPOS)
+	reg |= ((div_num << RB_I2C_SCLK_DIV_NUM_FIELDPOS)
 			| (RB_I2C_SCLK_DIV_A_CONFIGVAL << RB_I2C_SCLK_DIV_A_FIELDPOS)
 			| (RB_I2C_SCLK_DIV_B_CONFIGVAL << RB_I2C_SCLK_DIV_B_FIELDPOS)
-			| (RB_I2C_SCLK_SEL_CONFIGVAL_XTAL << RB_I2C_SCLK_SEL_FIELDPOS
+			| (RB_I2C_SCLK_SEL_XTALCONFIGVAL << RB_I2C_SCLK_SEL_FIELDPOS
 			| RB_I2C_SCLK_ACTIVE_MASK));
 	
 	RB_I2C_CLK_CONF_REG = reg;
@@ -109,11 +116,78 @@ static void i2c_configure_mode(void){
 	reg |= RB_I2C_MS_MODE_MASK;
 
 	RB_I2C_CTR_REG = reg;
-
-	RB_I2C_CTR_REG |= RB_I2C_CONF_UPGATE_MASK;
 }
 
-// static void i2c_configure_timing(void);
+static void i2c_configure_timing(rb_i2c_scl_freq_t scl_freq_hz){
+	uint32_t reg;
+	uint8_t scl_low_period_configval, scl_high_period_configval, 
+			scl_wait_high_period_configval, sda_sample_time_configval,
+			scl_start_hold_time_configval, scl_rstart_setup_time_configval,
+			scl_stop_hold_time_configval, scl_stop_setup_time_configval;
+	
+	// 100khz would be the default
+	scl_low_period_configval = RB_I2C_SCL_LOW_PERIOD_100KHZCONFIGVAL;
+	scl_high_period_configval = RB_I2C_SCL_HIGH_PERIOD_100KHZCONFIGVAL;
+	scl_wait_high_period_configval = RB_I2C_SCL_WAIT_HIGH_PERIOD_100KHZCONFIGVAL;
+	sda_sample_time_configval = RB_I2C_SDA_SAMPLE_TIME_100KHZCONFIGVAL;
+	scl_start_hold_time_configval = RB_I2C_SCL_START_HOLD_TIME_100KHZCONFIGVAL;
+	scl_rstart_setup_time_configval = RB_I2C_SCL_RSTART_SETUP_TIME_100KHZCONFIGVAL;
+	scl_stop_hold_time_configval = RB_I2C_SCL_STOP_HOLD_TIME_100KHZCONFIGVAL;
+	scl_stop_setup_time_configval = RB_I2C_SCL_STOP_SETUP_TIME_100KHZCONFIGVAL;
+
+	if (scl_freq_hz == RB_I2C_SCL_FREQ_400KHZ){
+		scl_low_period_configval = RB_I2C_SCL_LOW_PERIOD_400KHZCONFIGVAL;
+		scl_high_period_configval = RB_I2C_SCL_HIGH_PERIOD_400KHZCONFIGVAL;
+		scl_wait_high_period_configval = RB_I2C_SCL_WAIT_HIGH_PERIOD_400KHZCONFIGVAL;
+		sda_sample_time_configval = RB_I2C_SDA_SAMPLE_TIME_400KHZCONFIGVAL;
+		scl_start_hold_time_configval = RB_I2C_SCL_START_HOLD_TIME_400KHZCONFIGVAL;
+		scl_rstart_setup_time_configval = RB_I2C_SCL_RSTART_SETUP_TIME_400KHZCONFIGVAL;
+		scl_stop_hold_time_configval = RB_I2C_SCL_STOP_HOLD_TIME_400KHZCONFIGVAL;
+		scl_stop_setup_time_configval = RB_I2C_SCL_STOP_SETUP_TIME_400KHZCONFIGVAL;
+	}
+	
+	reg = RB_I2C_SCL_LOW_PERIOD_REG;
+	reg &= ~RB_I2C_SCL_LOW_PERIOD_MASK;
+	reg |= (scl_low_period_configval << RB_I2C_SCL_LOW_PERIOD_FIELDPOS);
+	RB_I2C_SCL_LOW_PERIOD_REG = reg;
+
+	reg = RB_I2C_SCL_HIGH_PERIOD_REG;
+	reg &= ~(RB_I2C_SCL_HIGH_PERIOD_MASK
+			| RB_I2C_SCL_WAIT_HIGH_PERIOD_MASK);
+	reg |= ((scl_high_period_configval << RB_I2C_SCL_HIGH_PERIOD_FIELDPOS)
+			| (scl_wait_high_period_configval << RB_I2C_SCL_WAIT_HIGH_PERIOD_FIELDPOS));
+	RB_I2C_SCL_HIGH_PERIOD_REG = reg;
+
+	reg = RB_I2C_SDA_HOLD_REG;
+	reg &= ~RB_I2C_SDA_HOLD_TIME_MASK;
+	reg |= (RB_I2C_SDA_HOLD_TIME_CONFIGVAL << RB_I2C_SDA_HOLD_TIME_FIELDPOS);
+	RB_I2C_SDA_HOLD_REG = reg;
+
+	reg = RB_I2C_SDA_SAMPLE_REG;
+	reg &= ~RB_I2C_SDA_SAMPLE_TIME_MASK;
+	reg |= (sda_sample_time_configval << RB_I2C_SDA_SAMPLE_TIME_FIELDPOS);
+	RB_I2C_SDA_SAMPLE_REG = reg;
+
+	reg = RB_I2C_SCL_START_HOLD_REG;
+	reg &= ~RB_I2C_SCL_START_HOLD_TIME_MASK;
+	reg |= (scl_start_hold_time_configval << RB_I2C_SCL_START_HOLD_TIME_FIELDPOS);
+	RB_I2C_SCL_START_HOLD_REG = reg;
+
+	reg = RB_I2C_SCL_RSTART_SETUP_REG;
+	reg &= ~RB_I2C_SCL_RSTART_SETUP_TIME_MASK;
+	reg |= (scl_rstart_setup_time_configval << RB_I2C_SCL_RSTART_SETUP_TIME_FIELDPOS);
+	RB_I2C_SCL_RSTART_SETUP_REG = reg;
+
+	reg = RB_I2C_SCL_STOP_HOLD_REG;
+	reg &= ~RB_I2C_SCL_STOP_HOLD_TIME_MASK;
+	reg |= (scl_stop_hold_time_configval << RB_I2C_SCL_STOP_HOLD_TIME_FIELDPOS);
+	RB_I2C_SCL_STOP_HOLD_REG = reg;
+
+	reg = RB_I2C_SCL_STOP_SETUP_REG;
+	reg &= ~RB_I2C_SCL_STOP_SETUP_TIME_MASK;
+	reg |= (scl_stop_setup_time_configval << RB_I2C_SCL_STOP_SETUP_TIME_FIELDPOS);
+	RB_I2C_SCL_STOP_SETUP_REG = reg;
+}
 
 // static void i2c_configure_filter(void);
 
@@ -183,7 +257,7 @@ static void i2c_write_command(
 
 
 
-rb_i2c_err_t rb_i2c_init(uint8_t scl_gpio_num, uint8_t sda_gpio_num){
+rb_i2c_err_t rb_i2c_init(uint8_t scl_gpio_num, uint8_t sda_gpio_num, rb_i2c_scl_freq_t scl_freq_hz){
 	if ((!is_valid_gpio_pin(scl_gpio_num) || 
 		!is_valid_gpio_pin(sda_gpio_num)) ||
 		(scl_gpio_num == sda_gpio_num)) 
@@ -194,16 +268,22 @@ rb_i2c_err_t rb_i2c_init(uint8_t scl_gpio_num, uint8_t sda_gpio_num){
 	check, just used for the bot's GPIO assignment check during
 	runtime. maybe I'll implement something better in the future.
 	- barks */
+	if (scl_freq_hz != RB_I2C_SCL_FREQ_100KHZ &&
+		scl_freq_hz != RB_I2C_SCL_FREQ_400KHZ)  // this is only cos the tof sensors support these
+		return RB_I2C_INVALID_SCL_FREQ;
 	
 	assert(scl_gpio_num == 3U && sda_gpio_num == 4U);
+	assert(scl_freq_hz == RB_I2C_SCL_FREQ_100KHZ || scl_freq_hz == RB_I2C_SCL_FREQ_400KHZ);
 
 	i2c_enable_peripheral();
 	i2c_configure_gpio(scl_gpio_num, sda_gpio_num);
-	i2c_configure_clock();
+	i2c_configure_clock(scl_freq_hz);
 	i2c_configure_mode();
-	// i2c_configure_timing();
+	i2c_configure_timing(scl_freq_hz);
 	// i2c_configure_filter();
 	// i2c_reset_fifo();
+
+	RB_I2C_CTR_REG |= RB_I2C_CONF_UPGATE_MASK;
 
 	return RB_I2C_NO_ERR;
 }

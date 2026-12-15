@@ -1,13 +1,12 @@
 #include "rb_bsp_init.h"
 #include "rb_config.h"
 #include "rb_gpio_driver.h"
+#include "rb_i2c_driver.h"
 
 
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
-#include "rb_i2c_driver.h"
-
 
 
 void app_main(void){
@@ -23,7 +22,7 @@ void app_main(void){
 		}
 	}
 
-	rb_i2c_err_t i2c_err = rb_i2c_init(RB_I2C_SCL_GPIO, RB_I2C_SDA_GPIO);
+	rb_i2c_err_t i2c_err = rb_i2c_init(RB_I2C_SCL_GPIO, RB_I2C_SDA_GPIO, RB_I2C_SCL_FREQ_100KHZ);
 
 
 	
