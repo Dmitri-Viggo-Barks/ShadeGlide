@@ -24,6 +24,11 @@
 
 
 typedef enum {
+	RB_I2C_SCL_FREQ_100KHZ = 100000U,
+	RB_I2C_SCL_FREQ_400KHZ = 400000U
+} rb_i2c_scl_freq_t;
+
+typedef enum {
 	RB_I2C_NO_ERR,
 	RB_I2C_INVALID_GPIO_NUM,
 	RB_I2C_INVALID_ARG,
