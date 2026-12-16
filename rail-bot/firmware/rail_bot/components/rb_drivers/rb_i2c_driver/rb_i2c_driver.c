@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <assert.h>
 #include <stdbool.h>
+#include <stddef.h>
 
 // organize syntax for readability whenn done
 
@@ -110,6 +111,7 @@ static void i2c_configure_clock(rb_i2c_scl_freq_t scl_freq_hz){
 	RB_I2C_CTR_REG |= RB_I2C_CLK_EN_MASK;
 }
 
+
 static void i2c_configure_mode(void){
 	uint32_t reg = RB_I2C_CTR_REG;
 
@@ -117,6 +119,7 @@ static void i2c_configure_mode(void){
 
 	RB_I2C_CTR_REG = reg;
 }
+
 
 static void i2c_configure_timing(rb_i2c_scl_freq_t scl_freq_hz){
 	uint32_t reg;
@@ -189,9 +192,76 @@ static void i2c_configure_timing(rb_i2c_scl_freq_t scl_freq_hz){
 	RB_I2C_SCL_STOP_SETUP_REG = reg;
 }
 
+
+static uint8_t i2c_get_tx_fifo_count(void){
+	return (uint8_t)((RB_I2C_SR_REG & RB_I2C_TXFIFO_CNT_MASK)
+						>> RB_I2C_TXFIFO_CNT_FIELDPOS);
+}
+
+static uint8_t i2c_get_rx_fifo_count(void){
+	return (uint8_t)((RB_I2C_SR_REG & RB_I2C_RXFIFO_CNT_MASK)
+						>> RB_I2C_RXFIFO_CNT_FIELDPOS);
+}
+
+static void i2c_reset_fifo(void){
+	uint32_t reg = RB_I2C_FIFO_CONF_REG;
+
+	reg |= (RB_I2C_TX_FIFO_RST_MASK
+			| RB_I2C_RX_FIFO_RST_MASK);
+	
+	RB_I2C_FIFO_CONF_REG = reg;
+
+	reg &= ~(RB_I2C_TX_FIFO_RST_MASK
+			| RB_I2C_RX_FIFO_RST_MASK);
+
+	RB_I2C_FIFO_CONF_REG = reg;
+}
+
+static void i2c_configure_fifo(void){
+	uint32_t reg = RB_I2C_FIFO_CONF_REG;
+
+	reg &= ~(RB_I2C_NONFIFO_EN_MASK
+			| RB_I2C_FIFO_PRT_EN_MASK);
+	
+	RB_I2C_FIFO_CONF_REG = reg;
+
+	i2c_reset_fifo();
+}
+
+
 // static void i2c_configure_filter(void);
 
-// static void i2c_reset_fifo(void);
+
+static rb_i2c_err_t i2c_write_fifo(const uint8_t *data, uint16_t length){
+	if (data == NULL || length == 0U || length > RB_I2C_FIFO_CAPACITY)
+		return RB_I2C_INVALID_FIFO_ERR;
+
+	uint8_t tx_count = i2c_get_tx_fifo_count();
+
+	if ((tx_count + length) > RB_I2C_FIFO_CAPACITY)
+		return RB_I2C_INVALID_FIFO_ERR;
+
+	for (uint16_t i = 0U; i < length; i++)
+		RB_I2C_DATA_REG = data[i];
+
+	return RB_I2C_NO_ERR;
+}
+
+static rb_i2c_err_t i2c_read_fifo(uint8_t *data, uint16_t length){
+	if (data == NULL || length == 0U || length > RB_I2C_FIFO_CAPACITY)
+		return RB_I2C_INVALID_FIFO_ERR;
+
+	uint8_t rx_count = i2c_get_rx_fifo_count();
+
+	if (rx_count < length)
+		return RB_I2C_INVALID_FIFO_ERR;
+
+	for (uint16_t i = 0U; i < length; i++)
+		data[i] = (uint8_t)(RB_I2C_DATA_REG & RB_I2C_FIFO_RDATA_MASK);
+
+	return RB_I2C_NO_ERR;
+}
+
 
 
 static void i2c_write_command(
@@ -244,15 +314,11 @@ static void i2c_write_command(
 	}
 }
 
-// static rb_i2c_err_t i2c_execute_transaction(void);
 
-// static void i2c_write_fifo(const uint8_t *data, uint16_t length);
-
-// static void i2c_read_fifo(uint8_t *data, uint16_t length);
 
 // static void i2c_clear_interrupts(void);
 
-
+// static rb_i2c_err_t i2c_execute_transaction(void);
 
 
 
@@ -280,8 +346,8 @@ rb_i2c_err_t rb_i2c_init(uint8_t scl_gpio_num, uint8_t sda_gpio_num, rb_i2c_scl_
 	i2c_configure_clock(scl_freq_hz);
 	i2c_configure_mode();
 	i2c_configure_timing(scl_freq_hz);
+	i2c_configure_fifo();
 	// i2c_configure_filter();
-	// i2c_reset_fifo();
 
 	RB_I2C_CTR_REG |= RB_I2C_CONF_UPGATE_MASK;
 
