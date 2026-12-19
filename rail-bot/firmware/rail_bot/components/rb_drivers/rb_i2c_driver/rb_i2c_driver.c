@@ -195,12 +195,12 @@ static void i2c_configure_timing(rb_i2c_scl_freq_t scl_freq_hz){
 
 static uint8_t i2c_get_tx_fifo_count(void){
 	return (uint8_t)((RB_I2C_SR_REG & RB_I2C_TXFIFO_CNT_MASK)
-						>> RB_I2C_TXFIFO_CNT_FIELDPOS);
+					>> RB_I2C_TXFIFO_CNT_FIELDPOS);
 }
 
 static uint8_t i2c_get_rx_fifo_count(void){
 	return (uint8_t)((RB_I2C_SR_REG & RB_I2C_RXFIFO_CNT_MASK)
-						>> RB_I2C_RXFIFO_CNT_FIELDPOS);
+					>> RB_I2C_RXFIFO_CNT_FIELDPOS);
 }
 
 static void i2c_reset_fifo(void){
@@ -276,7 +276,11 @@ static void i2c_write_command(
 
 	assert(command_index <= 7U);
 	assert(ack_check_en <= 1U && ack_exp <= 1U && ack_value <= 1U);
-	assert(op_code <= 6U && op_code != 5U);
+	assert(op_code == RB_I2C_CMD_END_OP_CODE
+		|| op_code == RB_I2C_CMD_READ_OP_CODE
+		|| op_code == RB_I2C_CMD_RSTART_OP_CODE
+		|| op_code == RB_I2C_CMD_STOP_OP_CODE
+		|| op_code == RB_I2C_CMD_WRITE_OP_CODE);
 
 	command |= (((uint32_t)byte_num << RB_I2C_COMD_BYTE_NUM_FIELDPOS)
 			 | ((uint32_t)ack_check_en << RB_I2C_COMD_ACK_CHECK_EN_FIELDPOS)
@@ -314,6 +318,51 @@ static void i2c_write_command(
 	}
 }
 
+static void i2c_write_start_command(uint8_t command_index){
+	i2c_write_command(
+		command_index, 
+		0U, 
+		0U, 
+		0U, 
+		0U, 
+		RB_I2C_CMD_RSTART_OP_CODE);
+}
+
+static void i2c_write_write_command(uint8_t command_index, uint8_t byte_num){
+	assert(byte_num > 0U);
+
+	i2c_write_command(
+		command_index, 
+		byte_num, 
+		1U, 
+		0U, 
+		0U, 
+		RB_I2C_CMD_WRITE_OP_CODE);
+}
+
+static void i2c_write_read_command(uint8_t command_index, uint8_t byte_num, uint8_t ack_value){
+	assert(byte_num > 0U 
+		&& ack_value <= 1U);
+
+	i2c_write_command(
+		command_index, 
+		byte_num,
+		0U,
+		0U,
+		ack_value,
+		RB_I2C_CMD_READ_OP_CODE);
+}
+
+static void i2c_write_stop_command(uint8_t command_index){
+	i2c_write_command(
+		command_index,
+		0U,
+		0U,
+		0U,
+		0U,
+		RB_I2C_CMD_STOP_OP_CODE
+	);
+} 
 
 
 // static void i2c_clear_interrupts(void);
