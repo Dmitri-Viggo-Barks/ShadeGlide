@@ -19,6 +19,18 @@ static inline bool is_valid_gpio_pin(uint8_t gpio_num){
 }
 
 
+static void i2c_clear_interrupts(void){
+	uint32_t reg = RB_I2C_INT_CLR_REG;
+
+	reg |= (RB_I2C_TRANS_COMPLETE_INT_CLR_MASK
+			| RB_I2C_NACK_INT_CLR_MASK
+			| RB_I2C_TIME_OUT_INT_CLR_MASK
+			| RB_I2C_ARBITRATION_LOST_INT_CLR_MASK);
+		
+	RB_I2C_INT_CLR_REG = reg;
+}
+
+
 static void i2c_configure_gpio_mux(uint8_t gpio_num){
 	uint32_t reg = RB_IO_MUX_GPIOn_REG(gpio_num);
 
