@@ -33,7 +33,9 @@ static void i2c_configure_gpio_mux(uint8_t gpio_num){
 }
 
 static void i2c_configure_gpio_input(uint8_t gpio_num, uint8_t signal_num){
-	assert(signal_num == RB_I2C_SCL_SIGNAL || signal_num == RB_I2C_SDA_SIGNAL);
+	assert(signal_num == RB_I2C_SCL_SIGNAL
+		|| signal_num == RB_I2C_SDA_SIGNAL
+	);
 	
 	uint32_t reg = RB_GPIO_FUNCn_IN_SEL_CFG_REG(signal_num);
 
@@ -47,7 +49,9 @@ static void i2c_configure_gpio_input(uint8_t gpio_num, uint8_t signal_num){
 }
 
 static void i2c_configure_gpio_output(uint8_t gpio_num, uint8_t signal_num){
-	assert(signal_num == RB_I2C_SCL_SIGNAL || signal_num == RB_I2C_SDA_SIGNAL);
+	assert(signal_num == RB_I2C_SCL_SIGNAL
+		|| signal_num == RB_I2C_SDA_SIGNAL
+	);
 
 	uint32_t reg = RB_GPIO_FUNCn_OUT_SEL_CFG_REG(gpio_num);
 
@@ -274,13 +278,17 @@ static void i2c_write_command(
 ){
 	uint32_t command = 0U;
 
-	assert(command_index <= 7U);
-	assert(ack_check_en <= 1U && ack_exp <= 1U && ack_value <= 1U);
-	assert(op_code == RB_I2C_CMD_END_OP_CODE
+	assert(
+		(command_index <= 7U) &&
+		(ack_check_en <= 1U 
+		&& ack_exp <= 1U
+		&& ack_value <= 1U) &&
+		(op_code == RB_I2C_CMD_END_OP_CODE
 		|| op_code == RB_I2C_CMD_READ_OP_CODE
 		|| op_code == RB_I2C_CMD_RSTART_OP_CODE
 		|| op_code == RB_I2C_CMD_STOP_OP_CODE
-		|| op_code == RB_I2C_CMD_WRITE_OP_CODE);
+		|| op_code == RB_I2C_CMD_WRITE_OP_CODE)
+	);
 
 	command |= (((uint32_t)byte_num << RB_I2C_COMD_BYTE_NUM_FIELDPOS)
 			 | ((uint32_t)ack_check_en << RB_I2C_COMD_ACK_CHECK_EN_FIELDPOS)
@@ -387,8 +395,11 @@ rb_i2c_err_t rb_i2c_init(uint8_t scl_gpio_num, uint8_t sda_gpio_num, rb_i2c_scl_
 		scl_freq_hz != RB_I2C_SCL_FREQ_400KHZ)  // this is only cos the tof sensors support these
 		return RB_I2C_INVALID_SCL_FREQ;
 	
-	assert(scl_gpio_num == 3U && sda_gpio_num == 4U);
-	assert(scl_freq_hz == RB_I2C_SCL_FREQ_100KHZ || scl_freq_hz == RB_I2C_SCL_FREQ_400KHZ);
+	assert(
+		(scl_gpio_num == 3U && sda_gpio_num == 4U) &&
+		(scl_freq_hz == RB_I2C_SCL_FREQ_100KHZ
+		|| scl_freq_hz == RB_I2C_SCL_FREQ_400KHZ)
+	);
 
 	i2c_enable_peripheral();
 	i2c_configure_gpio(scl_gpio_num, sda_gpio_num);
