@@ -444,8 +444,48 @@ rb_i2c_err_t rb_i2c_init(uint8_t scl_gpio_num, uint8_t sda_gpio_num, rb_i2c_scl_
 }
 
 rb_i2c_err_t rb_i2c_write(uint8_t device_addr, const uint8_t *data, uint16_t length){
+	if (device_addr > 127)
+		return RB_I2C_INVALID_ADDR;
+	if (data == NULL || 
+		length == 0U ||
+		length > (RB_I2C_FIFO_CAPACITY - 1U))
+		return RB_I2C_INVALID_ARG;
+
+	i2c_reset_fifo();
+	i2c_clear_interrupts();
+
+	i2c_write_write_command(1U, (uint8_t)(length + 1U));
+	i2c_write_start_command(2U);
+
+	uint8_t addr_byte = (uint8_t)(device_addr << 1U);
+
+	rb_i2c_err_t err;
 	
-	return RB_I2C_NO_ERR;
+	err = i2c_write_fifo(&addr_byte, 1U);
+	if (err != RB_I2C_NO_ERR)
+		goto cleanup;
+
+	err = i2c_write_fifo(data, length);
+	if (err != RB_I2C_NO_ERR)
+		goto cleanup;
+
+	uint32_t reg = RB_I2C_CTR_REG;
+
+	reg |= RB_I2C_CONF_UPGATE_MASK;
+	RB_I2C_CTR_REG = reg;
+
+	reg |= RB_I2C_TRANS_START_MASK;
+	RB_I2C_CTR_REG = reg;
+
+	err = i2c_wait_for_completion();
+	
+	goto cleanup;
+
+	cleanup:
+		i2c_reset_fifo();
+		i2c_clear_interrupts();
+
+		return err;
 }
 
 rb_i2c_err_t rb_i2c_read(uint8_t device_addr, uint8_t *data, uint16_t length){
