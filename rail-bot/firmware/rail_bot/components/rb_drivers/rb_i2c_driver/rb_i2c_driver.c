@@ -382,11 +382,28 @@ static void i2c_write_stop_command(uint8_t command_index){
 		0U,
 		RB_I2C_CMD_STOP_OP_CODE
 	);
-} 
+}
 
 
-// static void i2c_clear_interrupts(void);
+static rb_i2c_err_t i2c_wait_for_completion(void){
+	for (uint32_t i = 0U; i < RB_I2C_TRANS_TIMEOUT_COUNT; i++){
+		uint32_t int_raw_reg = RB_I2C_INT_RAW_REG;
 
+		if (int_raw_reg & RB_I2C_NACK_INT_CLR_MASK)
+			return RB_I2C_INVALID_NACK;
+		
+		if (int_raw_reg & RB_I2C_TIME_OUT_INT_CLR_MASK)
+			return RB_I2C_INVALID_TIMEOUT;
+
+		if (int_raw_reg & RB_I2C_ARBITRATION_LOST_INT_CLR_MASK)
+			return RB_I2C_INVALID_BUS;
+
+		if (int_raw_reg & RB_I2C_TRANS_COMPLETE_INT_CLR_MASK)
+			return  RB_I2C_NO_ERR;
+	}
+
+	return RB_I2C_INVALID_TIMEOUT;
+}
 // static rb_i2c_err_t i2c_execute_transaction(void);
 
 

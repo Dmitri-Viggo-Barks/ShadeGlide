@@ -42,6 +42,9 @@
 #define RB_I2C_FIFO_CAPACITY							32U
 
 
+#define RB_I2C_TRANS_TIMEOUT_COUNT						1000000U
+
+
 #define RB_I2C_CMD_WRITE_OP_CODE						1U
 #define RB_I2C_CMD_STOP_OP_CODE							2U
 #define RB_I2C_CMD_READ_OP_CODE							3U
