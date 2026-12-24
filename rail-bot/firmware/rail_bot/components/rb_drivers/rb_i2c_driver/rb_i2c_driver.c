@@ -250,12 +250,12 @@ static void i2c_configure_fifo(void){
 
 static rb_i2c_err_t i2c_write_fifo(const uint8_t *data, uint16_t length){
 	if (data == NULL || length == 0U || length > RB_I2C_FIFO_CAPACITY)
-		return RB_I2C_INVALID_FIFO_ERR;
+		return RB_I2C_INVALID_FIFO;
 
 	uint8_t tx_count = i2c_get_tx_fifo_count();
 
 	if ((tx_count + length) > RB_I2C_FIFO_CAPACITY)
-		return RB_I2C_INVALID_FIFO_ERR;
+		return RB_I2C_INVALID_FIFO;
 
 	for (uint16_t i = 0U; i < length; i++)
 		RB_I2C_DATA_REG = data[i];
@@ -265,12 +265,12 @@ static rb_i2c_err_t i2c_write_fifo(const uint8_t *data, uint16_t length){
 
 static rb_i2c_err_t i2c_read_fifo(uint8_t *data, uint16_t length){
 	if (data == NULL || length == 0U || length > RB_I2C_FIFO_CAPACITY)
-		return RB_I2C_INVALID_FIFO_ERR;
+		return RB_I2C_INVALID_FIFO;
 
 	uint8_t rx_count = i2c_get_rx_fifo_count();
 
 	if (rx_count < length)
-		return RB_I2C_INVALID_FIFO_ERR;
+		return RB_I2C_INVALID_FIFO;
 
 	for (uint16_t i = 0U; i < length; i++)
 		data[i] = (uint8_t)(RB_I2C_DATA_REG & RB_I2C_FIFO_RDATA_MASK);
