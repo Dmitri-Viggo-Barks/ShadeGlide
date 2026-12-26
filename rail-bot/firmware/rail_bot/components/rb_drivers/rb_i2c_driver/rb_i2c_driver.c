@@ -494,7 +494,7 @@ rb_i2c_err_t rb_i2c_read(uint8_t device_addr, uint8_t *data, uint16_t length){
 		length > RB_I2C_FIFO_CAPACITY)
 		return RB_I2C_INVALID_ARG;
 
-	assert(device_addr > 127U &&
+	assert(device_addr <= 127U &&
 			data != NULL &&
 			length != 0U &&
 			length <= RB_I2C_FIFO_CAPACITY);
@@ -520,6 +520,18 @@ rb_i2c_err_t rb_i2c_read(uint8_t device_addr, uint8_t *data, uint16_t length){
 	rb_i2c_err_t err;
 
 	err = i2c_write_fifo(&addr_byte, 1U);
+	if (err != RB_I2C_NO_ERR)
+		goto cleanup;
+
+	uint32_t reg = RB_I2C_CTR_REG;
+
+	reg |= RB_I2C_CONF_UPGATE_MASK;
+	RB_I2C_CTR_REG = reg;
+
+	reg |= RB_I2C_TRANS_START_MASK;
+	RB_I2C_CTR_REG = reg;
+
+	err = i2c_wait_for_completion();
 	if (err != RB_I2C_NO_ERR)
 		goto cleanup;
 
