@@ -490,10 +490,30 @@ rb_i2c_err_t rb_i2c_write(uint8_t device_addr, const uint8_t *data, uint16_t len
 
 rb_i2c_err_t rb_i2c_read(uint8_t device_addr, uint8_t *data, uint16_t length){
 	
+	rb_i2c_err_t err;
+	err = RB_I2C_NO_ERR; // placeholder for no compiler errs
+	// err = reading functions
+	// error check, if err != RB_I2C_NO_ERR
+		goto cleanup;
+
 	return RB_I2C_NO_ERR;
+
+	cleanup:
+		// code for cleanup
+		return err;
 }
 
 rb_i2c_err_t rb_i2c_write_read(uint8_t device_addr, const uint8_t *write_data, uint16_t write_len, uint8_t *read_data, uint16_t read_len){
 	
+	rb_i2c_err_t err;
+	err = RB_I2C_NO_ERR; // placeholder for no compiler errs
+	// err = reading functions
+	// error check, if err != RB_I2C_NO_ERR
+		goto cleanup;
+
 	return RB_I2C_NO_ERR;
+
+	cleanup:
+		// code for cleanup
+		return err;
 }
