@@ -486,17 +486,52 @@ rb_i2c_err_t rb_i2c_write(uint8_t device_addr, const uint8_t *data, uint16_t len
 }
 
 rb_i2c_err_t rb_i2c_read(uint8_t device_addr, uint8_t *data, uint16_t length){
-	
+	if (device_addr > 127U)
+		return RB_I2C_INVALID_ADDR;
+
+	if (data == NULL ||
+		length == 0U ||
+		length > RB_I2C_FIFO_CAPACITY)
+		return RB_I2C_INVALID_ARG;
+
+	assert(device_addr > 127U &&
+			data != NULL &&
+			length != 0U &&
+			length <= RB_I2C_FIFO_CAPACITY);
+
+	uint8_t addr_byte = (uint8_t)((device_addr << 1U) | 1U);
+
+	i2c_reset_fifo();
+	i2c_clear_interrupts();
+
+	i2c_write_start_command(0U);
+	i2c_write_write_command(1U, 1U);
+
+	if (length > 1U){
+		i2c_write_read_command(2U, (uint8_t)(length - 1U), 0U);
+		i2c_write_read_command(3U, 1U, 1U);
+		i2c_write_stop_command(4U);
+	}
+	else {
+		i2c_write_read_command(2U, 1U, 1U);
+		i2c_write_stop_command(3U);
+	}
+
 	rb_i2c_err_t err;
-	err = RB_I2C_NO_ERR; // placeholder for no compiler errs
-	// err = reading functions
-	// error check, if err != RB_I2C_NO_ERR
+
+	err = i2c_write_fifo(&addr_byte, 1U);
+	if (err != RB_I2C_NO_ERR)
 		goto cleanup;
 
-	return RB_I2C_NO_ERR;
+	err = i2c_read_fifo(data, length);
+	if (err != RB_I2C_NO_ERR)
+		goto cleanup;
+
+	goto cleanup;
 
 	cleanup:
-		// code for cleanup
+		i2c_reset_fifo();
+		i2c_clear_interrupts();
 		return err;
 }
 
