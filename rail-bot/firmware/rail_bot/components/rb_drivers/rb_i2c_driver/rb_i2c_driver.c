@@ -20,14 +20,10 @@ static inline bool is_valid_gpio_pin(uint8_t gpio_num){
 
 
 static void i2c_clear_interrupts(void){
-	uint32_t reg = RB_I2C_INT_CLR_REG;
-
-	reg |= (RB_I2C_TRANS_COMPLETE_INT_CLR_MASK
-			| RB_I2C_NACK_INT_CLR_MASK
-			| RB_I2C_TIME_OUT_INT_CLR_MASK
-			| RB_I2C_ARBITRATION_LOST_INT_CLR_MASK);
-		
-	RB_I2C_INT_CLR_REG = reg;
+	RB_I2C_INT_CLR_REG |= RB_I2C_TRANS_COMPLETE_INT_CLR_MASK
+						| RB_I2C_NACK_INT_CLR_MASK
+						| RB_I2C_TIME_OUT_INT_CLR_MASK
+						| RB_I2C_ARBITRATION_LOST_INT_CLR_MASK;
 }
 
 
@@ -454,8 +450,9 @@ rb_i2c_err_t rb_i2c_write(uint8_t device_addr, const uint8_t *data, uint16_t len
 	i2c_reset_fifo();
 	i2c_clear_interrupts();
 
+	i2c_write_start_command(0U);
 	i2c_write_write_command(1U, (uint8_t)(length + 1U));
-	i2c_write_start_command(2U);
+	i2c_write_stop_command(2U);
 
 	uint8_t addr_byte = (uint8_t)(device_addr << 1U);
 
