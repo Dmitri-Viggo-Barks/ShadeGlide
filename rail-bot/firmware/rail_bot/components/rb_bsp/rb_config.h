@@ -26,9 +26,6 @@ Sections: add "TODO" if not configured, add "COMMENT" if comments are in it
 #define RB_STATLED_GPIO 					10U
 
 // I2C Config
-#define RB_I2C_FREQUENCY_VAL_HZ 			100000U
-// COMMENT: Test if 400kHz could be used, since there are 2 VL53L0X sensors...
-
 #define RB_TOF_DEF_ADDR 					0x29U
 
 // ToF Sensor Config

@@ -1,1 +1,0 @@
-- [ ] fix the issue of unused pins having a considerably wasteful output voltage (likely GPIO2, GPIO7, GPIO6)

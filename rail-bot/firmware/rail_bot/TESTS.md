@@ -14,7 +14,7 @@ A single chosen pin is set HIGH then LOW repeatedly in intervals of 1 second, wi
 - The intervals of these HIGHs and LOWs were about consistent to 1 second. <br/>
 <br/>
 <br/>
-<br/>
+
 - The sorrounding pins were held at a voltage level of around 1.5V-1.69V
 
 
@@ -44,7 +44,7 @@ The status LED pin was chosen to be tested. The same as the last test, the pin w
 - GPIO8 and GPIO9 are expectedly HIGH as strapping pins.
 <br/>
 <br/>
-<br/>
+
 - GPIO2 and GPIO7 fluctuates between ~1.5V-1.7V.
 - GPIO6 has a reading of <strong> ~3.5V </strong>
 
@@ -56,4 +56,29 @@ The `bsp_init()` feature worked as expected. All GPIO pins that are meant to be 
 Some GPIO pins are concerning, specifically GPIO2, GPIO7, and especially GPIO6. GPIO2 and GPIO7 seem to likely be floating or weakly biased. Further work on them may be required if they affect power. However, GPIO6 seems abnormal. When measured using 2 different multimeters, on and not on a breadboard, its readings are still 3.5V. Likely a hardware issue, though it needs be addressed as this will likely affect power.
 <br/><br/>
 Dec 2, 2026
+<br/><br/>
+
+
+# Unit Test 3
+used last codebase from `commit 75b7399cb7292a44c6633283cfdee5447436a6d9`
+
+<strong> Last Implementation: I2C Driver, GPIO configuration </strong>
+
+## Multiple Case LED HIGH-LOW Loop
+The status LED pin was chosen to be tested. Both the `bsp_init` and `rb_i2c_driver: i2c_init` implementations were tested in a way where each were isolated as two tests in one go. If `bsp_init` fails, the LED lights for 5 seconds then off for half a second, looping; if `i2c_init` fails, the LED lights blinks with each pass being 1/4 of a second, looping; if both do not fail, the LED lights for 2 seconds and off for only 1, looping. Three rounds were done: one right after flashing, one with ESP-IDF provided debugging, and one with an intentional wrong GPIO configuration for both the I2C gpio pin assignments.
+
+### Test Result: `Passed` (3/3) <br/>
+
+### Observations:
+- The Status LED behaved according to the "no fail" state and did so for all test cases.
+- When intentionally configured with the wrong GPIO pins, the proper error from `i2c_init` was produced as seen during the test with the debugger (`RB_I2C_INVALID_GPIO_NUM`).
+<br/>
+<br/>
+
+
+
+### Discussion
+`i2c_init` with its current implementation works as intended, successfully routing the GPIO pins passed unto it to the I2C peripheral Serial Clock and Data configurations. However, it should be noted that `i2c_init` is not in its final form as it could use more parameters concerning the device addresses of both ToF sensors. Though this would be subject to future thought as this could just be handled by `rb_tof_driver`.
+<br/><br/>
+Dec 9, 2026
 <br/><br/>

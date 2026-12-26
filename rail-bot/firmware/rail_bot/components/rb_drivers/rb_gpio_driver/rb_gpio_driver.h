@@ -4,6 +4,22 @@
 // not finished, subject to change as firmware develops
 #include <stdint.h>
 
+
+
+#define RB_TOTAL_GPIO_PIN_COUNT						22U
+
+#define RB_IO_MUX_GPIO_MCU_SEL_GPIO_FUNC			1U
+
+#define RB_GPIO_MATRIX_SIMPLE_GPIO_OUT_PERI			128U
+#define RB_GPIO_ENABLE_W1TS_REG_VAL    				1U
+
+#define RB_GPIO_ENABLE_W1TC_REG_VAL					1U
+
+#define RB_GPIO_OUT_W1TS_VAL						1U
+#define RB_GPIO_OUT_W1TC_VAL						1U
+
+
+
 typedef enum {
 	RB_GPIO_INPUT,
 	RB_GPIO_OUTPUT
@@ -38,8 +54,15 @@ typedef enum {
 } rb_gpio_err_t;
 
 
-rb_gpio_err_t 	rb_gpio_set_direction	(uint8_t gpio_num, rb_gpio_direction_t direction, rb_gpio_pull_t pull, rb_gpio_drive_t drive);
-rb_gpio_err_t 	rb_gpio_set_level		(uint8_t gpio_num, rb_gpio_level_t level);
+
+rb_gpio_err_t 	rb_gpio_set_direction	(uint8_t gpio_num,
+										rb_gpio_direction_t direction,
+										rb_gpio_pull_t pull,
+										rb_gpio_drive_t drive);
+
+rb_gpio_err_t 	rb_gpio_set_level		(uint8_t gpio_num,
+										rb_gpio_level_t level);
+
 rb_gpio_level_t rb_gpio_get_level		(uint8_t gpio_num);
 
 /* 
