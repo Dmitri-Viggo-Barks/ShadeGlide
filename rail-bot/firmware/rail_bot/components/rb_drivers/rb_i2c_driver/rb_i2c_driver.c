@@ -20,7 +20,7 @@ static inline bool is_valid_gpio_pin(uint8_t gpio_num){
 
 
 static void i2c_clear_interrupts(void){
-	RB_I2C_INT_CLR_REG |= RB_I2C_TRANS_COMPLETE_INT_CLR_MASK
+	RB_I2C_INT_CLR_REG = RB_I2C_TRANS_COMPLETE_INT_CLR_MASK
 						| RB_I2C_NACK_INT_CLR_MASK
 						| RB_I2C_TIME_OUT_INT_CLR_MASK
 						| RB_I2C_ARBITRATION_LOST_INT_CLR_MASK;
